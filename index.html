@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nour & Savoir</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f4ff;color:#29264b}
+header{background:#42368c;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:28px}
+header p{margin-bottom:0}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:15px}
+button{border:0;border-radius:12px;padding:12px 16px;background:#e6e1ff;color:#352776;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(.96)}
+main{max-width:850px;margin:auto;padding:12px}
+.panel{background:white;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 3px 15px #29264b10}
+h2{color:#42368c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:10px}
+.letter{font-size:38px;background:#f0edff;padding:15px;border-radius:14px;text-align:center;cursor:pointer}
+.letter small{display:block;font-size:12px}
+#question{font-size:25px;text-align:center;margin:22px 0}
+#answers{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+#feedback{font-weight:bold;text-align:center;margin-top:18px}
+input{padding:12px;border:1px solid #ccc;border-radius:10px;max-width:100%}
+footer{text-align:center;padding:25px;color:#6d6988}
+</style>
+</head>
+<body>
+<header>
+<h1>🌙 Nour & Savoir</h1>
+<p>Apprendre l’arabe en s’amusant</p>
+</header>
+<nav>
+<button onclick="show('home')">Accueil</button>
+<button onclick="show('letters')">Lettres arabes</button>
+<button onclick="show('game')">Mes exercices</button>
+<button onclick="show('teacher')">Espace professeur</button>
+</nav>
+<main>
+<section id="home" class="panel">
+<h2>Bienvenue ! أهلاً وسهلاً</h2>
+<p>Découvre les lettres arabes, entraîne-toi et gagne des étoiles.</p>
+<p>⭐ Étoiles de cette session : <strong id="stars">0</strong></p>
+<button onclick="show('letters')">Découvrir les lettres</button>
+<button onclick="startGame()">Commencer un exercice</button>
+</section>
+
+<section id="letters" class="panel" hidden>
+<h2>Les lettres arabes</h2>
+<p>Clique sur une lettre pour entendre son nom.</p>
+<div id="lettersGrid" class="grid"></div>
+</section>
+
+<section id="game" class="panel" hidden>
+<h2>Petit défi</h2>
+<p>Choisis la bonne réponse pour gagner une étoile.</p>
+<div id="question"></div>
+<div id="answers"></div>
+<div id="feedback"></div>
+<button onclick="startGame()">Question suivante</button>
+</section>
+
+<section id="teacher" class="panel" hidden>
+<h2>Espace professeur</h2>
+<p>Cette page est actuellement une présentation. La connexion sécurisée des professeurs et la gestion des élèves devront être reliées à Supabase avant utilisation en classe.</p>
+</section>
+</main>
+<footer>نُور وَعِلْم — Nour & Savoir</footer>
+<script>
+const letters=[
+["ا","Alif"],["ب","Ba"],["ت","Ta"],["ث","Tha"],
+["ج","Jim"],["ح","Ha"],["خ","Kha"],["د","Dal"],
+["ذ","Dhal"],["ر","Ra"],["ز","Zay"],["س","Sin"],
+["ش","Shin"],["ص","Sad"],["ض","Dad"],["ط","Ta"],
+["ظ","Dha"],["ع","Ayn"],["غ","Ghayn"],["ف","Fa"],
+["ق","Qaf"],["ك","Kaf"],["ل","Lam"],["م","Mim"],
+["ن","Nun"],["ه","Ha"],["و","Waw"],["ي","Ya"]
+];
+let stars=0, current=null, locked=false;
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.hidden=true);
+document.getElementById(id).hidden=false;
+}
+function speak(text){
+if("speechSynthesis" in window){
+speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance(text);
+u.lang="ar-SA";speechSynthesis.speak(u);
+}
+}
+const grid=document.getElementById("lettersGrid");
+letters.forEach(([letter,name])=>{
+const b=document.createElement("button");
+b.className="letter";b.innerHTML=letter+"<small>"+name+"</small>";
+b.onclick=()=>speak(name);
+grid.appendChild(b);
+});
+function startGame(){
+show("game");locked=false;
+document.getElementById("feedback").textContent="";
+const target=letters[Math.floor(Math.random()*letters.length)];
+current=target;
+document.getElementById("question").innerHTML=
+"Quelle est la lettre <span style='font-size:55px'>"+target[0]+"</span> ?";
+const choices=[target];
+while(choices.length<4){
+const c=letters[Math.floor(Math.random()*letters.length)];
+if(!choices.some(x=>x[0]===c[0]))choices.push(c);
+}
+choices.sort(()=>Math.random()-.5);
+const box=document.getElementById("answers");box.innerHTML="";
+choices.forEach(c=>{
+const b=document.createElement("button");
+b.textContent=c[1];
+b.onclick=()=>{
+if(locked)return;
+if(c[0]===current[0]){
+locked=true;stars++;
+document.getElementById("stars").textContent=stars;
+document.getElementById("feedback").textContent="Bravo ! ⭐ Tu gagnes une étoile.";
+}else{
+document.getElementById("feedback").textContent="Essaie encore !";
+}
+};
+box.appendChild(b);
+});
+}
+</script>
+</body>
+</html>
