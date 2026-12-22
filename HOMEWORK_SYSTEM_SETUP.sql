@@ -365,3 +365,64 @@ for insert to anon, authenticated with check (
     (storage.foldername(name))[2]
   )
 );
+
+
+
+-- Adaptation des fiches à l'âge réel de chaque enfant (4 à 17 ans).
+alter table public.students add column if not exists age_years integer;
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'students_age_years_range'
+      and conrelid = 'public.students'::regclass
+  ) then
+    alter table public.students
+      add constraint students_age_years_range
+      check (age_years is null or age_years between 4 and 17);
+  end if;
+end $$;
+
+drop function if exists public.ns_teacher_homework_students();
+create function public.ns_teacher_homework_students()
+returns table(student_id uuid, child_name text, track text, upload_token text, age_years integer)
+language plpgsql security definer set search_path=public
+as $$
+begin
+  if auth.uid() is null or not exists (
+    select 1 from public.profiles p where p.user_id = auth.uid() and p.role = 'teacher'
+  ) then
+    raise exception 'Accès réservé à la professeure.';
+  end if;
+  return query
+  select s.id, s.child_name, s.track, s.upload_token, s.age_years
+  from public.students s
+  where s.created_by = auth.uid()
+  order by s.child_name;
+end;
+$$;
+revoke all on function public.ns_teacher_homework_students() from public, anon;
+grant execute on function public.ns_teacher_homework_students() to authenticated;
+
+create or replace function public.ns_teacher_update_student_age(p_student_id uuid, p_age_years integer)
+returns jsonb
+language plpgsql security definer set search_path=public
+as $$
+begin
+  if auth.uid() is null or not exists (
+    select 1 from public.profiles p where p.user_id = auth.uid() and p.role = 'teacher'
+  ) then
+    raise exception 'Accès réservé à la professeure.';
+  end if;
+  if p_age_years is not null and p_age_years not between 4 and 17 then
+    raise exception 'L’âge doit être compris entre 4 et 17 ans.';
+  end if;
+  update public.students
+  set age_years = p_age_years
+  where id = p_student_id and created_by = auth.uid();
+  if not found then raise exception 'Élève introuvable pour ce compte.'; end if;
+  return jsonb_build_object('ok', true, 'age_years', p_age_years);
+end;
+$$;
+revoke all on function public.ns_teacher_update_student_age(uuid, integer) from public, anon;
+grant execute on function public.ns_teacher_update_student_age(uuid, integer) to authenticated;
