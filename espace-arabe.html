@@ -1,1 +1,111 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mon espace arabe — Nour & Savoir</title><link href="eleve-style.css" rel="stylesheet"><style>.heroA{background:linear-gradient(120deg,#d8f4ff,#eee4ff,#fff0d4);border-radius:28px;padding:27px;display:flex;justify-content:space-between;align-items:center;gap:15px}.heroA h2{font:800 30px 'Baloo 2';margin:5px 0}.heroA p{color:#665d7c;line-height:1.7}.bigA{font-size:75px;animation:bob 3s infinite}.letters{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:20px}.letter{border:0;background:#fff;border-radius:16px;padding:12px 4px;box-shadow:0 5px 0 #e7e1f4;font:32px serif;color:#6e56cb;cursor:pointer;transition:.2s}.letter:hover{transform:translateY(-4px);background:#f2edff}.letter small{display:block;font:800 10px Nunito;color:#8b83a0}.tileA{background:white;border:1px solid #eee9f8;border-radius:22px;padding:22px;margin-top:18px}.tileA h3{font:800 22px 'Baloo 2'}.forms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.formitem{background:#f4f0ff;padding:15px;border-radius:14px;text-align:center;font-size:27px}.formitem small{display:block;font:800 12px Nunito;color:#756b91}.notice{margin-top:15px}@media(max-width:750px){.letters{grid-template-columns:repeat(4,1fr)}}@media(max-width:650px){.heroA{align-items:flex-start}.bigA{font-size:50px}.forms{grid-template-columns:1fr}}</style></head><body><div class="shell"><aside class="side"><a class="brand" href="espace-arabe.html"><i>☾</i>Nour & Savoir</a><nav class="nav"><div class="navlabel">MON PARCOURS ARABE</div><a class="active" href="espace-arabe.html"><span>🔤</span><span class="txt">Alphabet</span></a><a href="#formes"><span>✍️</span><span class="txt">Formes des lettres</span></a><a href="#lecture"><span>📚</span><span class="txt">Lecture</span></a><a href="eleve-visio.html"><span>🎥</span><span class="txt">Classe en direct</span></a><a href="connexion.html"><span>↪</span><span class="txt">Déconnexion</span></a></nav><div class="sidebottom">🌈 <b>À toi de jouer !</b>Une lettre après l'autre, tu progresses.</div></aside><main class="main"><div class="top"><div><div class="crumb">MON ESPACE ÉLÈVE / PARCOURS ARABE</div><h1 class="hello">Mon univers arabe 🔤</h1><div class="crumb" id="hello">Découvre les lettres et leurs sons.</div></div><div class="avatar">🦊</div></div><section class="heroA"><div><span class="pill">🌟 MON PARCOURS</span><h2>Les lettres deviennent tes amies !</h2><p>Choisis une lettre pour la découvrir. Ensuite, entraîne-toi à la reconnaître et à la lire.</p></div><div class="bigA">أ ب ت ✨</div></section><h2 class="sectionhead">Les 28 lettres arabes</h2><div class="letters" id="letters"></div><section class="tileA" id="formes"><h3>✍️ Les formes des lettres</h3><p class="crumb">Une lettre peut changer de forme selon sa place dans le mot.</p><div class="forms"><div class="formitem">بـ<small>Début</small></div><div class="formitem">ـبـ<small>Milieu</small></div><div class="formitem">ـب<small>Fin</small></div></div><div id="picked" class="pill" style="margin-top:14px">Choisis une lettre dans l'alphabet.</div></section><section class="tileA" id="lecture"><h3>📖 Mon coin lecture</h3><p>Apprends à assembler les sons, lis des syllabes puis des mots avec ta professeure.</p><div class="forms"><div class="formitem">بَ<small>ba</small></div><div class="formitem">بِ<small>bi</small></div><div class="formitem">بُ<small>bou</small></div></div></section><div class="notice">ℹ️ Les boutons de prononciation audio et les exercices d'écriture seront reliés à des enregistrements pédagogiques vérifiés. Cette première version affiche l'alphabet et ses formes sans inventer de voix.</div></main></div><script src="acces.js"></script><script>const s=JSON.parse(sessionStorage.getItem('ns_session')||'null');if(!s||s.role!=='student'||s.track!=='arabe')location.href='connexion.html';else document.querySelector('#hello').textContent='Marhaba '+s.name+' ! On découvre les lettres ensemble.';const letters=[['ا','alif'],['ب','ba'],['ت','ta'],['ث','tha'],['ج','jim'],['ح','ha'],['خ','kha'],['د','dal'],['ذ','dhal'],['ر','ra'],['ز','zay'],['س','sin'],['ش','shin'],['ص','sad'],['ض','dad'],['ط','ta'],['ظ','za'],['ع','ayn'],['غ','ghayn'],['ف','fa'],['ق','qaf'],['ك','kaf'],['ل','lam'],['م','mim'],['ن','noun'],['ه','ha'],['و','waw'],['ي','ya']];document.querySelector('#letters').innerHTML=letters.map(([l,n])=>'<button class="letter" data-letter="'+l+'" data-name="'+n+'">'+l+'<small>'+n+'</small></button>').join('');document.querySelectorAll('.letter').forEach(b=>b.onclick=()=>{document.querySelector('#picked').textContent='Tu as choisi : '+b.dataset.letter+' — '+b.dataset.name+' !'});</script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon espace arabe — Nour & Savoir</title>
+<link href="eleve-style.css" rel="stylesheet">
+<style>
+.heroA{background:linear-gradient(120deg,#d8f4ff,#eee4ff,#fff0d4);border-radius:28px;padding:27px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.heroA h2{font:800 30px 'Baloo 2';margin:5px 0}.heroA p{color:#665d7c;line-height:1.7}.bigA{font-size:75px;animation:bob 3s infinite}
+.letters{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:20px}
+.letter{border:0;background:#fff;border-radius:16px;padding:12px 4px;box-shadow:0 5px 0 #e7e1f4;font:32px serif;color:#6e56cb;cursor:pointer;transition:.2s}
+.letter:hover,.letter.selected{transform:translateY(-3px);background:#f2edff;outline:2px solid #9c85f5}
+.letter small{display:block;font:800 10px Nunito;color:#8b83a0}
+.tileA{background:white;border:1px solid #eee9f8;border-radius:22px;padding:22px;margin-top:18px}
+.tileA h3{font:800 22px 'Baloo 2'}.forms{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.formitem{background:#f4f0ff;padding:15px;border-radius:14px;text-align:center;font-size:30px;min-height:82px;display:grid;place-items:center}
+.formitem small{display:block;font:800 12px Nunito;color:#756b91}
+.action{border:0;border-radius:13px;padding:12px 16px;background:#765bd8;color:white;font:900 14px Nunito;cursor:pointer;margin:8px 8px 0 0}
+.action.secondary{background:#f0ebff;color:#7256d5}
+.feedback{min-height:24px;color:#6e56cb;font-weight:800;margin-top:10px}
+.notice{margin-top:15px;background:#fff3cf;border-radius:14px;padding:14px;font-size:13px;line-height:1.6}
+@media(max-width:750px){.letters{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:650px){.heroA{align-items:flex-start}.bigA{font-size:50px}.forms{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+<a class="brand" href="espace-arabe.html"><i>☾</i>Nour & Savoir</a>
+<nav class="nav"><div class="navlabel">MON PARCOURS ARABE</div>
+<a class="active" href="espace-arabe.html"><span>🔤</span><span class="txt">Alphabet</span></a>
+<a href="#formes"><span>✍️</span><span class="txt">Formes des lettres</span></a>
+<a href="#lecture"><span>📚</span><span class="txt">Lecture</span></a>
+<a href="eleve-visio.html"><span>🎥</span><span class="txt">Classe en direct</span></a>
+<a href="connexion.html"><span>↪</span><span class="txt">Déconnexion</span></a></nav>
+<div class="sidebottom">🌈 <b>À toi de jouer !</b>Une lettre après l'autre, tu progresses.</div>
+</aside>
+<main class="main">
+<div class="top"><div><div class="crumb">MON ESPACE ÉLÈVE / PARCOURS ARABE</div><h1 class="hello">Mon univers arabe 🔤</h1><div class="crumb" id="hello">Découvre les lettres et leurs sons.</div></div><div class="avatar">🦊</div></div>
+<section class="heroA"><div><span class="pill">🌟 MON PARCOURS</span><h2>Les lettres deviennent tes amies !</h2><p>Choisis une lettre pour voir ses quatre formes. Tu peux aussi essayer de l'écouter.</p></div><div class="bigA">أ ب ت ✨</div></section>
+<h2 class="sectionhead">Les 28 lettres arabes</h2>
+<div class="letters" id="letters" aria-label="Alphabet arabe"></div>
+<section class="tileA" id="formes">
+<h3>✍️ Les formes de la lettre <span id="selectedLetter">ب</span></h3>
+<p class="crumb" id="selectedName">Choisis une lettre dans l'alphabet.</p>
+<div class="forms" id="letterForms"></div>
+<button class="action" id="listenLetter" type="button">🔊 Écouter la lettre</button>
+<div class="feedback" id="audioFeedback" aria-live="polite"></div>
+</section>
+<section class="tileA" id="lecture">
+<h3>📖 Mon coin lecture</h3>
+<p>Découvre les voyelles courtes en les associant à la lettre sélectionnée.</p>
+<div class="forms" id="syllables"></div>
+<button class="action secondary" id="listenSyllables" type="button">🔊 Écouter les sons</button>
+<div class="feedback" id="syllableFeedback" aria-live="polite"></div>
+</section>
+<div class="notice">🔎 L'audio utilise la voix arabe disponible sur ton appareil ou ton navigateur. Si aucune voix arabe n'est installée, le son peut ne pas être disponible. Les formes affichées sont les formes d'écriture isolée, initiale, médiane et finale.</div>
+</main></div>
+<script>
+(function(){
+const session=JSON.parse(sessionStorage.getItem('ns_session')||'null');
+if(!session||session.role!=='student'||session.track!=='arabe'){location.href='connexion.html';return;}
+document.querySelector('#hello').textContent='Marhaba '+session.name+' ! On découvre les lettres ensemble.';
+const letters=[
+['ا','alif','ا','ا','ـا','ـا'],['ب','ba','بـ','ـبـ','ـب','ب'],['ت','ta','تـ','ـتـ','ـت','ت'],
+['ث','tha','ثـ','ـثـ','ـث','ث'],['ج','jim','جـ','ـجـ','ـج','ج'],['ح','ha','حـ','ـحـ','ـح','ح'],
+['خ','kha','خـ','ـخـ','ـخ','خ'],['د','dal','د','د','ـد','د'],['ذ','dhal','ذ','ذ','ـذ','ذ'],
+['ر','ra','ر','ر','ـر','ر'],['ز','zay','ز','ز','ـز','ز'],['س','sin','سـ','ـسـ','ـس','س'],
+['ش','shin','شـ','ـشـ','ـش','ش'],['ص','sad','صـ','ـصـ','ـص','ص'],['ض','dad','ضـ','ـضـ','ـض','ض'],
+['ط','ta emphatique','طـ','ـطـ','ـط','ط'],['ظ','za emphatique','ظـ','ـظـ','ـظ','ظ'],
+['ع','ayn','عـ','ـعـ','ـع','ع'],['غ','ghayn','غـ','ـغـ','ـغ','غ'],['ف','fa','فـ','ـفـ','ـف','ف'],
+['ق','qaf','قـ','ـقـ','ـق','ق'],['ك','kaf','كـ','ـكـ','ـك','ك'],['ل','lam','لـ','ـلـ','ـل','ل'],
+['م','mim','مـ','ـمـ','ـم','م'],['ن','noun','نـ','ـنـ','ـن','ن'],['ه','ha','هـ','ـهـ','ـه','ه'],
+['و','waw','و','و','ـو','و'],['ي','ya','يـ','ـيـ','ـي','ي']
+];
+let current=letters[1];
+const grid=document.querySelector('#letters');
+grid.innerHTML=letters.map((x,i)=>'<button type="button" class="letter'+(i===1?' selected':'')+'" data-index="'+i+'">'+x[0]+'<small>'+x[1]+'</small></button>').join('');
+function render(index){
+ current=letters[index];
+ document.querySelectorAll('.letter').forEach((b)=>b.classList.toggle('selected',Number(b.dataset.index)===index));
+ document.querySelector('#selectedLetter').textContent=current[0];
+ document.querySelector('#selectedName').textContent='Nom : '+current[1]+'. Observe comment la lettre change selon sa place dans le mot.';
+ const labels=['Isolée','Début','Milieu','Fin'];
+ document.querySelector('#letterForms').innerHTML=current.slice(2,6).map((form,i)=>'<div class="formitem" dir="rtl">'+form+'<small>'+labels[i]+'</small></div>').join('');
+ const marks=[['َ','a','Fatha'],['ِ','i','Kasra'],['ُ','ou','Damma']];
+ document.querySelector('#syllables').innerHTML=marks.map(([mark,sound,label])=>'<div class="formitem" dir="rtl">'+current[0]+mark+'<small>'+label+' · '+sound+'</small></div>').join('');
+ document.querySelector('#audioFeedback').textContent='';
+ document.querySelector('#syllableFeedback').textContent='';
+}
+grid.addEventListener('click',e=>{const b=e.target.closest('.letter');if(b)render(Number(b.dataset.index));});
+function speak(text,target){
+ const feedback=document.querySelector(target);
+ if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){feedback.textContent="L'audio vocal n'est pas pris en charge par ce navigateur.";return;}
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang='ar-SA';utterance.rate=0.78;
+ const voices=window.speechSynthesis.getVoices();
+ const arabicVoice=voices.find(v=>/^ar([-_]|$)/i.test(v.lang));
+ if(arabicVoice)utterance.voice=arabicVoice;
+ utterance.onstart=()=>feedback.textContent='Lecture audio…';
+ utterance.onend=()=>feedback.textContent='Écoute terminée ! ⭐';
+ utterance.onerror=()=>feedback.textContent="La voix arabe n'est pas disponible sur cet appareil.";
+ window.speechSynthesis.speak(utterance);
+}
+document.querySelector('#listenLetter').addEventListener('click',()=>speak(current[0],'#audioFeedback'));
+document.querySelector('#listenSyllables').addEventListener('click',()=>speak(current[0]+'َ، '+current[0]+'ِ، '+current[0]+'ُ','#syllableFeedback'));
+render(1);
+})();
+</script>
+</body></html>
