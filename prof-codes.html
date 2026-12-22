@@ -119,5 +119,24 @@ document.querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>{selectedTrac
 const rand=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return String(a[0]%100000000).padStart(8,'0')};
 $('#create').onclick=async()=>{const parentName=$('#parent').value.trim(),childName=$('#child').value.trim(),status=$('#createStatus'),btn=$('#create');if(!teacherReady){status.textContent='Connectez-vous d’abord avec le compte professeure.';return}if(!parentName||!childName){status.textContent='Veuillez renseigner le nom du parent et le prénom de l’enfant.';return}btn.disabled=true;btn.textContent='Création sécurisée en cours…';status.textContent='Enregistrement dans la base de données…';const item={parentName,childName,track:selectedTrack,studentCode:(selectedTrack==='coran'?'CORAN-':'ARABE-')+rand(),parentCode:'PARENT-'+rand()};try{await NSAccess.save(item);$('#studentCode').textContent=item.studentCode;$('#parentCode').textContent=item.parentCode;$('#result').classList.add('show');status.textContent='Les deux codes ont été enregistrés avec succès.';toast('Les accès de la famille sont créés !')}catch(e){status.textContent='Erreur : '+(e.message||'impossible de créer les accès.');console.error(e)}finally{btn.disabled=false;btn.textContent='Générer les deux codes ✨'}};
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const v=$('#'+b.dataset.copy).textContent;try{await navigator.clipboard.writeText(v);toast('Code copié !')}catch(e){toast(v)}});
+// Reprendre la session professeure ouverte depuis la page de connexion commune.
+(async()=>{
+ try{
+  const {data,error}=await window.nsSupabase.auth.getSession();
+  if(error) throw error;
+  const user=data.session?.user;
+  if(!user) return;
+  const {data:profile,error:profileError}=await window.nsSupabase.from('profiles').select('role').eq('user_id',user.id).maybeSingle();
+  if(profileError) throw profileError;
+  if(profile?.role==='teacher'){
+   teacherReady=true;
+   $('#authScreen').style.display='none';
+   loadStudents();
+  }else{
+   await window.nsSupabase.auth.signOut();
+   $('#authError').textContent='Ce compte ne possède pas le rôle professeure.';
+  }
+ }catch(e){console.error('Reprise de session professeure:',e)}
+})();
 $('#copyBoth').onclick=async()=>{const v='Code élève : '+$('#studentCode').textContent+'\nCode parent : '+$('#parentCode').textContent;try{await navigator.clipboard.writeText(v);toast('Les deux codes sont copiés !')}catch(e){toast(v)}};
 </script></body></html>
