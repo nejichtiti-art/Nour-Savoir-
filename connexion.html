@@ -30,7 +30,7 @@ document.querySelector('#login').onclick=async()=>{
   const found=await NSAccess.find(value.toUpperCase());
   if(!found||found.role!==role){msg.style.color='#c34e70';msg.textContent='Code introuvable pour ce profil. Vérifie le code avec la professeure.';return}
   sessionStorage.setItem('ns_session',JSON.stringify(found));
-  location.href=role==='parent'?'parent.html':(found.track==='coran'?'espace-coran.html':'espace-arabe.html');
+  location.href=role==='parent'?'parent.html':'eleve.html';
  }catch(e){msg.style.color='#c34e70';msg.textContent='Connexion impossible : '+(e.message||'vérifie tes identifiants.');console.error(e)}
  finally{btn.disabled=false}
 };
