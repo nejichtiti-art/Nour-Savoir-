@@ -32,4 +32,4 @@ status.textContent='Page chargée. Sélectionne un verset pour le mettre en évi
 }catch(error){status.textContent='Impossible de charger le texte pour le moment. Vérifie la connexion puis réessaie.';pageTitle.textContent='';console.error(error);}}
 pageSelect.addEventListener('change',()=>loadPage(pageSelect.value));document.querySelector('#prevPage').addEventListener('click',()=>loadPage(Number(pageSelect.value)-1));document.querySelector('#nextPage').addEventListener('click',()=>loadPage(Number(pageSelect.value)+1));document.querySelector('#markPage').addEventListener('click',()=>{const p=pageSelect.value;memorized[p]=!memorized[p];localStorage.setItem(progressKey,JSON.stringify(memorized));updateProgress();});loadPage(1);
 })();
-</script></body></html>
+</script><script src="eleve.js"></script></body></html>
