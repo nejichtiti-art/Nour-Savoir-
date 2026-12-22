@@ -101,3 +101,23 @@ grant execute on function public.verify_access_code(text) to anon,authenticated;
 -- remplacez l'adresse ci-dessous puis exécutez cette commande séparément :
 -- update public.profiles p set role='teacher'
 -- from auth.users u where p.user_id=u.id and u.email='ADRESSE_EMAIL_PROFESSEURE';
+
+
+-- Liste sécurisée des élèves de la professeure connectée.
+create or replace function public.ns_teacher_list_students()
+returns table(student_id uuid,parent_name text,child_name text,track text,created_at timestamptz,student_access_active boolean,parent_access_active boolean)
+language plpgsql security definer set search_path=public
+as $$
+begin
+ if auth.uid() is null or not exists(select 1 from public.profiles p where p.user_id=auth.uid() and p.role='teacher') then
+  raise exception 'Accès réservé à la professeure.';
+ end if;
+ return query
+ select s.id,s.parent_name,s.child_name,s.track,s.created_at,
+  exists(select 1 from public.student_access_codes c where c.student_id=s.id and c.role='student' and c.revoked_at is null),
+  exists(select 1 from public.student_access_codes c where c.student_id=s.id and c.role='parent' and c.revoked_at is null)
+ from public.students s where s.created_by=auth.uid() order by s.created_at desc;
+end;
+$$;
+revoke all on function public.ns_teacher_list_students() from public, anon;
+grant execute on function public.ns_teacher_list_students() to authenticated;
