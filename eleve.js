@@ -3,7 +3,8 @@
  const session=(()=>{try{return JSON.parse(sessionStorage.getItem('ns_session')||'null')}catch{return null}})();
  const page=location.pathname.split('/').pop();
  const publicStudentPages=['eleve.html','eleve-lecons.html','eleve-exercices.html','eleve-devoirs.html','eleve-progres.html','eleve-planning.html','eleve-visio.html','espace-coran.html','espace-arabe.html'];
- if(publicStudentPages.includes(page)&&(!session||session.role!=='student')){
+ const parentPreviewPages=['espace-coran.html','espace-arabe.html'];
+ if(publicStudentPages.includes(page)&&(!session||(session.role!=='student'&&!(session.role==='parent'&&parentPreviewPages.includes(page))))){
    location.replace('connexion.html');
    return;
  }
