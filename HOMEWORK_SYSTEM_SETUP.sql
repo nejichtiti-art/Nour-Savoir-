@@ -277,3 +277,91 @@ for insert to anon, authenticated with check (
       and s.upload_token = (storage.foldername(name))[2]
   )
 );
+
+
+
+-- Renforcement des règles Storage : les vérifications passent par des fonctions
+-- SECURITY DEFINER afin que les politiques puissent valider le jeton sans
+-- dépendre des règles RLS de la table students.
+create or replace function public.ns_homework_token_matches(p_student_id text, p_upload_token text)
+returns boolean
+language sql stable security definer set search_path = public
+as $$
+  select exists (
+    select 1 from public.students s
+    where s.id::text = p_student_id and s.upload_token = p_upload_token
+  );
+$$;
+
+create or replace function public.ns_teacher_homework_folder_matches(p_student_id text, p_upload_token text)
+returns boolean
+language sql stable security definer set search_path = public
+as $$
+  select auth.uid() is not null and exists (
+    select 1
+    from public.students s
+    join public.profiles p on p.user_id = auth.uid() and p.role = 'teacher'
+    where s.created_by = auth.uid()
+      and s.id::text = p_student_id
+      and s.upload_token = p_upload_token
+  );
+$$;
+
+revoke all on function public.ns_homework_token_matches(text, text) from public;
+grant execute on function public.ns_homework_token_matches(text, text) to anon, authenticated;
+revoke all on function public.ns_teacher_homework_folder_matches(text, text) from public;
+grant execute on function public.ns_teacher_homework_folder_matches(text, text) to authenticated;
+
+drop policy if exists "NS teacher read homework files" on storage.objects;
+create policy "NS teacher read homework files" on storage.objects
+for select to authenticated using (
+  bucket_id = 'ns-homework'
+  and public.ns_teacher_homework_folder_matches(
+    (storage.foldername(name))[1],
+    (storage.foldername(name))[2]
+  )
+);
+
+drop policy if exists "NS teacher upload assignment PDFs" on storage.objects;
+create policy "NS teacher upload assignment PDFs" on storage.objects
+for insert to authenticated with check (
+  bucket_id = 'ns-homework'
+  and (storage.foldername(name))[3] = 'assignments'
+  and name ~* '\.pdf$'
+  and public.ns_teacher_homework_folder_matches(
+    (storage.foldername(name))[1],
+    (storage.foldername(name))[2]
+  )
+);
+
+drop policy if exists "NS teacher delete homework files" on storage.objects;
+create policy "NS teacher delete homework files" on storage.objects
+for delete to authenticated using (
+  bucket_id = 'ns-homework'
+  and public.ns_teacher_homework_folder_matches(
+    (storage.foldername(name))[1],
+    (storage.foldername(name))[2]
+  )
+);
+
+drop policy if exists "NS student read own homework files" on storage.objects;
+create policy "NS student read own homework files" on storage.objects
+for select to anon, authenticated using (
+  bucket_id = 'ns-homework'
+  and public.ns_homework_token_matches(
+    (storage.foldername(name))[1],
+    (storage.foldername(name))[2]
+  )
+);
+
+drop policy if exists "NS student upload own homework photos" on storage.objects;
+create policy "NS student upload own homework photos" on storage.objects
+for insert to anon, authenticated with check (
+  bucket_id = 'ns-homework'
+  and (storage.foldername(name))[3] = 'submissions'
+  and name ~* '\.(jpg|jpeg|png|webp)$'
+  and public.ns_homework_token_matches(
+    (storage.foldername(name))[1],
+    (storage.foldername(name))[2]
+  )
+);
