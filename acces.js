@@ -23,6 +23,15 @@
       return data.user;
     },
 
+    async find(code){
+      const normalized=String(code||"").trim().toUpperCase();
+      if(normalized.length<10) return null;
+      const {data,error}=await client.rpc("verify_access_code",{p_code:normalized});
+      if(error) throw new Error("Vérification du code : "+error.message);
+      if(!data || data.ok!==true) return null;
+      return data;
+    },
+
     async save(item){
       const {data,error}=await client.rpc("create_student_access",{
         p_parent_name:item.parentName,
