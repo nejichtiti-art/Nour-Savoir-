@@ -3,14 +3,14 @@
 create extension if not exists pgcrypto;
 
 alter table public.students add column if not exists upload_token text;
-update public.students set upload_token=encode(gen_random_bytes(24),'hex') where upload_token is null or upload_token='';
-alter table public.students alter column upload_token set default encode(gen_random_bytes(24),'hex');
+update public.students set upload_token=encode(extensions.gen_random_bytes(24),'hex') where upload_token is null or upload_token='';
+alter table public.students alter column upload_token set default encode(extensions.gen_random_bytes(24),'hex');
 alter table public.students alter column upload_token set not null;
 
 alter table public.students add column if not exists parent_portal_token text;
-update public.students set parent_portal_token=encode(gen_random_bytes(32),'hex')
+update public.students set parent_portal_token=encode(extensions.gen_random_bytes(32),'hex')
 where parent_portal_token is null or parent_portal_token='';
-alter table public.students alter column parent_portal_token set default encode(gen_random_bytes(32),'hex');
+alter table public.students alter column parent_portal_token set default encode(extensions.gen_random_bytes(32),'hex');
 alter table public.students alter column parent_portal_token set not null;
 
 create table if not exists public.ns_availability (
