@@ -112,7 +112,7 @@ begin
    order by l.starts_at) from public.ns_lessons l where l.student_id=p_student_id),'[]'::jsonb),
   'available_slots',coalesce((select jsonb_agg(jsonb_build_object('id',a.id,'starts_at',a.starts_at,'ends_at',a.ends_at,'track',a.track)
    order by a.starts_at) from public.ns_availability a join public.students st on st.id=p_student_id
-   where a.status='available' and a.starts_at>now() and a.starts_at<now()+interval '14 days'
+   where a.status='available' and a.starts_at>now() and a.starts_at<now()+interval '60 days'
    and (a.track='both' or a.track=st.track)
    and not exists(select 1 from public.ns_lessons l where l.slot_id=a.id)),'[]'::jsonb),
   'subscription',(select jsonb_build_object('plan_name',sub.plan_name,'frequency',sub.frequency,'status',sub.status,
