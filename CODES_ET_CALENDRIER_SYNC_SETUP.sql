@@ -45,3 +45,21 @@ begin
 end; $$;
 revoke all on function public.ns_student_lessons(uuid,text) from public;
 grant execute on function public.ns_student_lessons(uuid,text) to anon,authenticated;
+
+create or replace function public.ns_teacher_regenerate_codes(p_student_id uuid)
+returns jsonb language plpgsql security definer set search_path=public,extensions
+as $$
+declare st public.students%rowtype; sc text; pc text;
+begin
+ select * into st from public.students where id=p_student_id and created_by=auth.uid();
+ if not found or not exists(select 1 from public.profiles where user_id=auth.uid() and role='teacher') then raise exception 'Élève introuvable ou accès refusé.'; end if;
+ sc=(case when st.track='coran' then 'CORAN-' else 'ARABE-' end)||upper(substr(encode(extensions.gen_random_bytes(8),'hex'),1,8));
+ pc='PARENT-'||upper(substr(encode(extensions.gen_random_bytes(8),'hex'),1,8));
+ update public.student_access_codes set revoked_at=now() where student_id=p_student_id and revoked_at is null;
+ insert into public.student_access_codes(student_id,role,code_hash,code_display)
+ values(p_student_id,'student',encode(extensions.digest(sc,'sha256'),'hex'),sc),
+       (p_student_id,'parent',encode(extensions.digest(pc,'sha256'),'hex'),pc);
+ return jsonb_build_object('ok',true,'student_code',sc,'parent_code',pc);
+end; $$;
+revoke all on function public.ns_teacher_regenerate_codes(uuid) from public,anon;
+grant execute on function public.ns_teacher_regenerate_codes(uuid) to authenticated;
