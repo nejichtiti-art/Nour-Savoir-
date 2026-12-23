@@ -43,7 +43,7 @@ const games=coran?[
 {id:'treasure',icon:'🗺️',title:'La chasse au trésor',desc:'Résous des énigmes pour trouver le coffre caché.',tag:'Aventure'},
 {id:'picture',icon:'🖼️',title:'Le bon mot',desc:'Trouve le mot arabe qui correspond à l’image.',tag:'Vocabulaire'}
 ];
-$('gameGrid').innerHTML=games.map(g=>'<article class="world-card"><div class="emoji">'+g.icon+'</div><span class="world-tag">'+g.tag+'</span><h3>'+g.title+'</h3><p>'+g.desc+'</p><button class="play" data-game="'+g.id+'">Jouer à cette mission →</button></article>').join('');
+$('gameGrid').innerHTML=games.map(g=>'<article class="world-card"><div class="emoji">'+g.icon+'</div><span class="world-tag">'+g.tag+'</span><h3>'+g.title+'</h3><p>'+g.desc+'</p><button class="play" data-game="'+g.id+' " (g.locked?'disabled':'')>(g.locked?'🔒 En attente des audios de la professeure':'Jouer à cette mission →')</button></article>').join('');
 let current='',round=0,expected='',memoryOpen=[],memoryMatched=[],traceDrawing=false;
 function shuffle(a){return a.slice().sort(()=>Math.random()-.5)}
 function openGame(id){current=id;round=0;$('gamePanel').classList.add('open');$('gameTitle').textContent=games.find(g=>g.id===id).title;nextRound();$('gamePanel').scrollIntoView({behavior:'smooth',block:'start'})}
