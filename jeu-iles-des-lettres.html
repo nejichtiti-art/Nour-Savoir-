@@ -11,6 +11,7 @@
 <div class="overlay" id="complete" style="display:none"><div class="dialog"><div class="eyebrow">MISSION ACCOMPLIE</div><h1>Bravo, explorateur !</h1><p>Tu as retrouvé toutes les lettres de cette île. Tu peux continuer à explorer et les réécouter.</p><button class="primary" id="again">CONTINUER À EXPLORER</button></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 const host=document.getElementById('game');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bd5ed);scene.fog=new THREE.Fog(0x9bd5ed,42,115);
 const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,220);
@@ -71,6 +72,32 @@ const eye1=part(player,new THREE.SphereGeometry(.045,8,8),black,-.14,2.16,.37);c
 const arms=[];for(const x of [-.57,.57])arms.push(part(player,new THREE.CapsuleGeometry(.13,.62,4,8),blue,x,1.38,0));
 const legs=[];for(const x of [-.22,.22]){const l=part(player,new THREE.CapsuleGeometry(.16,.55,4,8),blue,x,.48,0);part(player,new THREE.BoxGeometry(.32,.18,.48),boots,x,.15,.12);legs.push(l)}
 player.position.set(-17,1,10);
+// Animated skinned GLB adventurer (36 clips); procedural mannequin is fallback only.
+let avatarMixer=null,avatarActions={},activeAvatarAction=null,avatarLoaded=false;
+const avatarLoader=new GLTFLoader();
+avatarLoader.load('https://models.vinish.dev/animations/mannequin-man.glb',gltf=>{
+  const avatar=gltf.scene;
+  avatar.scale.setScalar(1.05);
+  avatar.position.set(0,0,0);
+  avatar.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material= o.material.clone();if(o.material.color)o.material.color.set(0xd8c6a8);if(o.material.roughness!==undefined)o.material.roughness=.72;}}});
+  player.add(avatar);
+  // Hide the temporary primitive placeholder once the real rig is ready.
+  player.children.forEach(o=>{if(o!==avatar)o.visible=false;});
+  avatarMixer=new THREE.AnimationMixer(avatar);
+  for(const clip of gltf.animations){avatarActions[clip.name]=avatarMixer.clipAction(clip);}
+  avatarLoaded=true;
+  const idle=avatarActions['Idle']||avatarActions['idle']||gltf.animations.length&&avatarMixer.clipAction(gltf.animations[0]);
+  if(idle){activeAvatarAction=idle;idle.reset().fadeIn(.25).play();}
+},undefined,error=>console.warn('Chargement du personnage GLB impossible, personnage de secours conservé.',error));
+function playAvatar(name){
+  if(!avatarMixer||!avatarLoaded)return;
+  const next=avatarActions[name]||avatarActions[name.toLowerCase()]||avatarActions['Idle']||avatarActions['idle'];
+  if(!next||next===activeAvatarAction)return;
+  next.reset().fadeIn(.18).play();
+  if(activeAvatarAction)activeAvatarAction.fadeOut(.18);
+  activeAvatarAction=next;
+}
+
 // floating letter collectibles with animated halos
 const alphabet=[['ا','alif','comme dans أَسَد (lion)'],['ب','ba','comme dans بَيْت (maison)'],['ت','ta','comme dans تُفَّاح (pomme)'],['ث','tha','le son ث'],['ج','jim','comme dans جَمَل (chameau)'],['ح','ha','le son ح']];
 const pickups=[];const positions=[[-10,1.7,8],[-4,2.2,3],[2,1.7,0],[7,2.3,-4],[12,2,-8],[4,2.1,10]];
@@ -94,11 +121,11 @@ addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDow
 renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointerup',()=>drag=false);renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-lastX)*.004;pitch=Math.max(-.05,Math.min(.8,pitch+(e.clientY-lastY)*.002));lastX=e.clientX;lastY=e.clientY});
 function speak(letter,word){if(!('speechSynthesis'in window))return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(letter+' . '+word);u.lang='ar-SA';u.rate=.72;u.pitch=1.05;speechSynthesis.speak(u)}
 function refresh(){document.getElementById('letters').textContent=found+' / 6';document.getElementById('stars').textContent=found*10;saveGame();updateInventory();document.getElementById('mission').textContent=found===6?'Toutes les lettres retrouvées !': 'Retrouve les lettres magiques ('+found+'/6)';if(found===6&&!finished){finished=true;document.getElementById('complete').style.display='grid'}}
-function move(dt){if(!started||paused)return;const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);const s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);const moving=f!==0||s!==0;const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const dir=forward.multiplyScalar(f).add(right.multiplyScalar(s));if(dir.length()>0){dir.normalize();player.position.addScaledVector(dir,dt*(keys.ShiftLeft||keys.ShiftRight?10:7));player.rotation.y=Math.atan2(dir.x,dir.z);walk+=dt*10;legs[0].rotation.x=Math.sin(walk)*.65;legs[1].rotation.x=-Math.sin(walk)*.65;arms[0].rotation.x=-Math.sin(walk)*.45;arms[1].rotation.x=Math.sin(walk)*.45;player.position.y=1+Math.abs(Math.sin(walk*2))*.05}else{legs.forEach(l=>l.rotation.x=0);arms.forEach(a=>a.rotation.x=0)}
+function move(dt){if(!started||paused){if(avatarMixer)avatarMixer.update(0);return;}const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);const s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);const moving=f!==0||s!==0;const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const dir=forward.multiplyScalar(f).add(right.multiplyScalar(s));if(dir.length()>0){dir.normalize();player.position.addScaledVector(dir,dt*(keys.ShiftLeft||keys.ShiftRight?10:7));player.rotation.y=Math.atan2(dir.x,dir.z);walk+=dt*10;playAvatar(keys.ShiftLeft||keys.ShiftRight?'Run':'Walk');legs[0].rotation.x=Math.sin(walk)*.65;legs[1].rotation.x=-Math.sin(walk)*.65;arms[0].rotation.x=-Math.sin(walk)*.45;arms[1].rotation.x=Math.sin(walk)*.45;player.position.y=1+Math.abs(Math.sin(walk*2))*.05}else{playAvatar('Idle');legs.forEach(l=>l.rotation.x=0);arms.forEach(a=>a.rotation.x=0)}
 player.position.x=THREE.MathUtils.clamp(player.position.x,-21,21);player.position.z=THREE.MathUtils.clamp(player.position.z,-21,21);
-if((keys.Space||keys.KeyK)&&onGround){velY=9;onGround=false}velY-=22*dt;player.position.y+=velY*dt;if(player.position.y<1){player.position.y=1;velY=0;onGround=true}
+if((keys.Space||keys.KeyK)&&onGround){velY=9;onGround=false;playAvatar('Jump')}velY-=22*dt;player.position.y+=velY*dt;if(player.position.y<1){player.position.y=1;velY=0;onGround=true}
 pickups.forEach(p=>{if(p.got)return;p.group.rotation.y+=dt*.65;p.group.position.y=p.group.position.y; if(player.position.distanceTo(p.group.position)<1.65&&(keys.KeyE||keys.Enter)){p.got=true;coins+=5;xp+=10;p.group.visible=false;found++;speak(p.data[0],p.data[1]+' . '+p.data[2]);document.getElementById('hint').textContent='Lettre '+p.data[0]+' : '+p.data[1]+'. '+p.data[2]+'. Écoute et répète !';refresh()}});
-const target=new THREE.Vector3(player.position.x+Math.sin(yaw)*10,player.position.y+6+pitch*5,player.position.z+Math.cos(yaw)*10);camera.position.lerp(target,1-Math.pow(.001,dt));camera.lookAt(player.position.x,player.position.y+1.1,player.position.z)}
+if(avatarMixer)avatarMixer.update(dt);\nconst target=new THREE.Vector3(player.position.x+Math.sin(yaw)*10,player.position.y+6+pitch*5,player.position.z+Math.cos(yaw)*10);camera.position.lerp(target,1-Math.pow(.001,dt));camera.lookAt(player.position.x,player.position.y+1.1,player.position.z)}
 let previous=performance.now();function loop(now){requestAnimationFrame(loop);const dt=Math.min((now-previous)/1000,.04);previous=now;const t=now*.001;pickups.forEach((p,i)=>{if(!p.got){p.group.position.y=positions[i][1]+Math.sin(t*1.8+i)*.22;p.group.rotation.y+=dt*.4}});move(dt);updateMiniMap();renderer.render(scene,camera)}requestAnimationFrame(loop);
 document.getElementById('start').onclick=()=>{started=true;refresh();document.getElementById('intro').style.display='none';camera.position.set(-6,8,22);camera.lookAt(player.position)};
 document.getElementById('again').onclick=()=>{document.getElementById('complete').style.display='none';document.getElementById('hint').textContent='Continue à explorer. Clique sur les lettres pour les écouter.'};
