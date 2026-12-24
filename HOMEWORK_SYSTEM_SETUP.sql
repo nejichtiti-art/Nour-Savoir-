@@ -103,7 +103,10 @@ begin
     'name', case when c.role = 'student' then s.child_name else s.parent_name end,
     'childName', s.child_name,
     'student_id', s.id,
-    'upload_token', s.upload_token
+    'upload_token', s.upload_token,
+    -- Le code parent doit aussi recevoir son jeton dédié :
+    -- le portail parent l'utilise pour consulter les réservations et le planning.
+    'parent_portal_token', case when c.role = 'parent' then s.parent_portal_token else null end
   ) into result
   from public.student_access_codes c
   join public.students s on s.id = c.student_id
