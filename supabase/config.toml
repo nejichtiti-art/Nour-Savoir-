@@ -1,0 +1,2 @@
+[functions.jaas-token]
+verify_jwt = false
