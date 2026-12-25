@@ -48,6 +48,7 @@ Deno.serve(async (req) => {
     return json({ error: data?.status === "expired" ? "Le délai de 10 minutes est dépassé." : "Invitation invalide ou expirée." }, 403);
    }
    roomName = data.room_name;
+   participantId = "student-" + studentId;
    displayName = data.student_name ?? "Élève";
   }
 
