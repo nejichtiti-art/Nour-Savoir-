@@ -46,9 +46,7 @@ Deno.serve(async (req) => {
     return json({ error: data?.status === "expired" ? "Le délai de 10 minutes est dépassé." : "Invitation invalide ou expirée." }, 403);
    }
    roomName = data.room_name;
-   // The invitation RPC verifies the upload token before issuing a room token.
-   const { data: student } = await client.rpc("ns_student_live_display_name", { p_student_id: studentId, p_upload_token: uploadToken });
-   displayName = student?.name ?? "Élève";
+   displayName = data.student_name ?? "Élève";
   }
 
   const pem = privatePem.replace(/\\n/g, "\n");
