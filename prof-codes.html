@@ -171,7 +171,7 @@ $('#liveStart').onclick=async()=>{
   await openTeacherLive(liveSessionId);
   liveStatus('Salle ouverte. Les élèves invités peuvent rejoindre depuis leur espace.');
   toast('Visioconférence lancée 🎥');
- }catch(e){liveStatus('Erreur : '+(e.message||'impossible de démarrer'));console.error(e);btn.disabled=false}
+ }catch(e){if(liveSessionId){try{await window.nsSupabase.rpc('ns_teacher_end_live_session',{p_session_id:liveSessionId})}catch(_){}liveSessionId=null}liveStatus('Erreur : '+(e.message||'impossible de démarrer'));console.error(e);btn.disabled=false}
 };
 $('#liveEnd').onclick=async()=>{
  if(!liveSessionId)return;
