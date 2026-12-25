@@ -32,8 +32,11 @@ Deno.serve(async (req: Request) => {
       return reply(400, { error: "Demande de connexion invalide." });
     }
 
+    const requestHeaders: Record<string, string> = {};
+    const authorization = req.headers.get("Authorization");
+    if (authorization) requestHeaders.Authorization = authorization;
     const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-      global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } },
+      global: { headers: requestHeaders },
       auth: { persistSession: false, autoRefreshToken: false },
     });
 
