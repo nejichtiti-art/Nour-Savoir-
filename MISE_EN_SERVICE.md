@@ -26,6 +26,7 @@ Dans **Supabase → SQL Editor → New query**, ouvrir et exécuter chaque fichi
 4. `CODES_ET_CALENDRIER_SYNC_SETUP.sql` — affichage sécurisé des codes et synchronisation du planning.
 5. `FINANCE_ACCESS_SETUP.sql` — espace gestionnaire protégé par code.
 6. `PRONUNCIATION_AUDIO_SETUP.sql` — bibliothèque audio de prononciation.
+7. `NOUR_LIVE_SETUP.sql` — invitations vidéo sécurisées, salles communes et limite de retard de 10 minutes.
 
 Attendre le message de réussite après chaque script. En cas d'erreur, ne pas passer au suivant : conserver le message d'erreur complet et corriger d'abord le script concerné.
 
@@ -52,7 +53,7 @@ Attendre le message de réussite après chaque script. En cas d'erreur, ne pas p
 ## 5. Fonctions qui demandent encore un service ou une configuration externe
 
 - **Paiements en ligne :** Stripe n'est pas activé. La création et la vérification du compte de paiement doivent être faites par la responsable du projet. Ne saisir aucune donnée bancaire dans GitHub.
-- **Visioconférence :** l'espace élève existe, mais il faut encore intégrer un fournisseur vidéo et sécuriser la création des salles.
+- **Visioconférence NOUR LIVE :** exécuter `NOUR_LIVE_SETUP.sql`, créer l'application JaaS, renseigner ses secrets dans Supabase et déployer `supabase/functions/jaas-token`. Suivre `NOUR_LIVE_ACTIVATION.md` avant tout test réel.
 - **Cours d'essai :** vérifier le parcours de demande et son traitement par la professeure avant de le présenter comme une réservation confirmée.
 - **Mise en production :** après les migrations, tester les parcours réels sur le domaine Vercel, sur ordinateur et mobile. Le déploiement automatique ne prouve pas que les connexions ou les réservations fonctionnent.
 
