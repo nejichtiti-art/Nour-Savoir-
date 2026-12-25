@@ -27,6 +27,7 @@ Deno.serve(async (req) => {
 
   let roomName = "";
   let displayName = "";
+  let participantId = "";
   let isModerator = false;
   const { data: authData } = await client.auth.getUser();
   if (authData.user) {
@@ -36,6 +37,7 @@ Deno.serve(async (req) => {
    if (error || !data?.ok) return json({ error: data?.message ?? "Séance inaccessible." }, 403);
    roomName = data.room_name;
    displayName = "Professeure";
+   participantId = "teacher-" + authData.user.id;
    isModerator = true;
   } else {
    const studentId = String(body.student_id ?? "");
@@ -54,7 +56,7 @@ Deno.serve(async (req) => {
   const now = Math.floor(Date.now() / 1000);
   const token = await new SignJWT({
    aud: "jitsi",
-   context: { user: { id: isModerator ? "teacher" : "student-" + sessionId, name: displayName, moderator: isModerator ? "true" : "false" },
+   context: { user: { id: participantId, name: displayName, moderator: isModerator ? "true" : "false" },
     features: { livestreaming: false, recording: false, transcription: false } },
    room: roomName,
   })
