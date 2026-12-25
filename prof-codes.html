@@ -179,7 +179,7 @@ $('#liveEnd').onclick=async()=>{
  try{
   const {data,error}=await window.nsSupabase.rpc('ns_teacher_end_live_session',{p_session_id:liveSessionId});if(error)throw error;if(!data?.ok)throw new Error(data?.message||'Fermeture impossible.');
   if(liveApi){liveApi.executeCommand('hangup');liveApi.dispose();liveApi=null}
-  $('#liveRoomWrap').hidden=true;liveSessionId=null;
+  $('#liveRoomWrap').hidden=true;liveSessionId=null;$('#liveStart').disabled=liveSelected.size===0;
   liveStatus('Cours terminé pour tous les participants.');toast('Séance terminée.');
  }catch(e){liveStatus('Erreur : '+e.message);console.error(e)}finally{btn.disabled=false}
 };
