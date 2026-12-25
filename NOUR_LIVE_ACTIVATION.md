@@ -9,7 +9,7 @@ Créer un compte développeur gratuit sur https://jaas.8x8.vc/. L'offre JaaS Dev
 ## 2. Ajouter les secrets dans Supabase
 Dans Supabase > Edge Functions > Secrets, définir :
 - JAAS_APP_ID : identifiant de l'application JaaS (préfixe vpaas-magic-cookie-...)
-- JAAS_API_KEY_ID : Key ID (kid) de la clé ajoutée à JaaS
+- JAAS_API_KEY_ID : identifiant complet de clé (kid), au format vpaas-magic-cookie-APP_ID/KEY_ID
 - JAAS_PRIVATE_KEY : contenu PEM complet de la clé privée, avec les retours à la ligne.
 
 Ne jamais envoyer la clé privée dans un chat, ni l'ajouter à GitHub ou à config.js. Si elle est au format RSA PEM classique (BEGIN RSA PRIVATE KEY), la convertir au format PKCS#8 attendu par le serveur avec OpenSSL :\n\n    openssl pkcs8 -topk8 -nocrypt -in jaasauth.key -out jaasauth.pk8\n\nPuis copier le contenu de jaasauth.pk8 dans le secret JAAS_PRIVATE_KEY.
@@ -27,4 +27,4 @@ Ne jamais envoyer la clé privée dans un chat, ni l'ajouter à GitHub ou à con
 - La professeure peut terminer la séance ; l'espace élève détecte alors la fermeture.
 - Aucune clé secrète n'est exposée dans le JavaScript public.
 
-Vérifier les conditions et le tarif courant dans le compte avant toute utilisation payante.
+Le tarif affiché par 8x8 prévoit 25 utilisateurs actifs mensuels gratuits sur JaaS Dev. La page tarif indique un possible dépassement facturé 0,99 USD par utilisateur actif mensuel supplémentaire : surveiller l'usage et vérifier la facturation avant de dépasser le quota.
