@@ -16,14 +16,14 @@
  if(!action)return;
  let joinedSession=null,api=null,pollHandle=null,joining=false;
  const say=(t)=>{notice.textContent=t};
- function loadApi(){return new Promise((resolve,reject)=>{if(window.JitsiMeetExternalAPI)return resolve();const s=document.createElement('script');s.src='https://8x8.vc/external_api.js';s.onload=resolve;s.onerror=()=>reject(new Error('Le service vidéo ne répond pas.'));document.head.appendChild(s)})}
+ function loadApi(){return new Promise((resolve,reject)=>{if(window.JitsiMeetExternalAPI)return resolve();const s=document.createElement('script');s.src='https://meet.jit.si/external_api.js';s.onload=resolve;s.onerror=()=>reject(new Error('Le service vidéo Jitsi ne répond pas.'));document.head.appendChild(s)})}
  async function join(invite){
   if(joining)return;joining=true;action.innerHTML='<span class="pill">Connexion à la salle…</span>';
   try{
-   const {data,error}=await window.nsSupabase.functions.invoke('jaas-token',{body:{session_id:invite.session_id,student_id:session.student_id,upload_token:session.upload_token}});
-   if(error)throw error;if(!data?.token)throw new Error(data?.error||'Accès vidéo indisponible.');
+   const {data,error}=await window.nsSupabase.rpc('ns_student_live_join',{p_session_id:invite.session_id,p_student_id:session.student_id,p_upload_token:session.upload_token});
+   if(error)throw error;if(!data?.ok||!data?.room_name)throw new Error(data?.message||'Invitation invalide ou délai dépassé.');
    await loadApi();video.style.display='block';action.innerHTML='';
-   api=new JitsiMeetExternalAPI(data.domain,{roomName:data.app_id+'/'+data.room_name,jwt:data.token,parentNode:video,width:'100%',height:'100%',userInfo:{displayName:data.display_name},configOverwrite:{prejoinPageEnabled:false,startWithAudioMuted:false,startWithVideoMuted:false,disableDeepLinking:true},interfaceConfigOverwrite:{TOOLBAR_BUTTONS:['microphone','camera','chat','tileview','fullscreen','hangup']}});
+   api=new JitsiMeetExternalAPI('meet.jit.si',{roomName:data.room_name,parentNode:video,width:'100%',height:'100%',userInfo:{displayName:data.student_name||'Élève'},configOverwrite:{prejoinPageEnabled:true,startWithAudioMuted:false,startWithVideoMuted:false,disableDeepLinking:true},interfaceConfigOverwrite:{TOOLBAR_BUTTONS:['microphone','camera','chat','tileview','fullscreen','hangup']}});
    joinedSession=invite.session_id;say('Tu es dans la classe virtuelle. Bienvenue !');
    api.addListener('readyToClose',()=>{if(api){api.dispose();api=null}video.style.display='none';say('Tu as quitté la visioconférence.')});
   }catch(e){say(e.message||'Impossible de rejoindre la salle.');action.innerHTML='<button class="btn" id="nsLiveRetry">Réessayer</button>';$('#nsLiveRetry')?.addEventListener('click',()=>join(invite))}
