@@ -69,7 +69,7 @@ end; $$;
 
 create or replace function public.ns_student_live_join(p_session_id uuid,p_student_id uuid,p_upload_token text)
 returns jsonb language plpgsql security definer set search_path=public
-as $
+as $$
 declare result jsonb;
 begin
  if not exists(select 1 from public.students where id=p_student_id and upload_token=p_upload_token) then
@@ -87,7 +87,7 @@ begin
  join public.students s on s.id=p.student_id
  where v.id=p_session_id and v.status='active';
  return coalesce(result,jsonb_build_object('ok',false,'message','Séance introuvable.'));
-end; $;
+end; $$;
 
 create or replace function public.ns_teacher_end_live_session(p_session_id uuid)
 returns jsonb language plpgsql security definer set search_path=public
