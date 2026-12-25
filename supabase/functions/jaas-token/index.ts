@@ -43,9 +43,9 @@ Deno.serve(async (req) => {
    const studentId = String(body.student_id ?? "");
    const uploadToken = String(body.upload_token ?? "");
    if (!studentId || !uploadToken) return json({ error: "Accès élève manquant." }, 400);
-   const { data, error } = await client.rpc("ns_student_live_invitation", { p_student_id: studentId, p_upload_token: uploadToken });
-   if (error || !data?.ok || data.session_id !== sessionId || data.status !== "active") {
-    return json({ error: data?.status === "expired" ? "Le délai de 10 minutes est dépassé." : "Invitation invalide ou expirée." }, 403);
+   const { data, error } = await client.rpc("ns_student_live_join", { p_session_id: sessionId, p_student_id: studentId, p_upload_token: uploadToken });
+   if (error || !data?.ok || data.session_id !== sessionId) {
+    return json({ error: data?.message ?? "Invitation invalide ou délai de 10 minutes dépassé." }, 403);
    }
    roomName = data.room_name;
    participantId = "student-" + studentId;
