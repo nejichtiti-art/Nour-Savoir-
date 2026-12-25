@@ -21,4 +21,7 @@
  document.querySelectorAll('a[href="connexion.html"]').forEach(a=>a.addEventListener('click',()=>{
    sessionStorage.removeItem('ns_session');
  }));
+ if(session?.role==='student'&&publicStudentPages.includes(page)){
+   const live=document.createElement('script');live.src='ns-live-student.js';document.body.appendChild(live);
+ }
 })();
