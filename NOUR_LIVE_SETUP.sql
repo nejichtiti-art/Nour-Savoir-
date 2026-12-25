@@ -36,7 +36,7 @@ begin
  room := 'ns-' || encode(extensions.gen_random_bytes(20),'hex');
  insert into public.ns_live_sessions(teacher_id,room_name,started_at,late_until,status)
  values(auth.uid(),room,now(),now()+interval '10 minutes','active') returning id into sid;
- insert into public.ns_live_session_students(session_id,student_id) select sid,x from unnest(p_student_ids) x;
+ insert into public.ns_live_session_students(session_id,student_id) select sid,student_id from unnest(p_student_ids) as u(student_id);
  return jsonb_build_object('ok',true,'session_id',sid,'started_at',now(),'late_until',now()+interval '10 minutes');
 end; $$;
 
