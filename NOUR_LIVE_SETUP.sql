@@ -14,9 +14,11 @@ create table if not exists public.ns_live_sessions (
 create table if not exists public.ns_live_session_students (
  session_id uuid not null references public.ns_live_sessions(id) on delete cascade,
  student_id uuid not null references public.students(id) on delete cascade,
+ first_joined_at timestamptz,
  primary key(session_id,student_id)
 );
 create index if not exists ns_live_sessions_teacher_status_idx on public.ns_live_sessions(teacher_id,status,started_at desc);
+alter table public.ns_live_session_students add column if not exists first_joined_at timestamptz;
 create index if not exists ns_live_participants_student_idx on public.ns_live_session_students(student_id,session_id);
 alter table public.ns_live_sessions enable row level security;
 alter table public.ns_live_session_students enable row level security;
@@ -58,12 +60,34 @@ declare result jsonb;
 begin
  if not exists(select 1 from public.students where id=p_student_id and upload_token=p_upload_token) then return jsonb_build_object('ok',false,'message','Accès élève invalide.'); end if;
  select jsonb_build_object('ok',true,'session_id',v.id,'room_name',v.room_name,'student_name',s.child_name,'started_at',v.started_at,'late_until',v.late_until,
- 'status',case when v.status='ended' then 'ended' when now()>v.late_until then 'expired' else 'active' end)
+ 'status',case when v.status='ended' then 'ended' when now()>v.late_until and p.first_joined_at is null then 'expired' else 'active' end)
  into result from public.ns_live_sessions v join public.ns_live_session_students p on p.session_id=v.id
  join public.students s on s.id=p.student_id
  where p.student_id=p_student_id order by v.started_at desc limit 1;
  return coalesce(result,jsonb_build_object('ok',true,'status','none'));
 end; $$;
+
+create or replace function public.ns_student_live_join(p_session_id uuid,p_student_id uuid,p_upload_token text)
+returns jsonb language plpgsql security definer set search_path=public
+as $
+declare result jsonb;
+begin
+ if not exists(select 1 from public.students where id=p_student_id and upload_token=p_upload_token) then
+  return jsonb_build_object('ok',false,'message','Accès élève invalide.');
+ end if;
+ update public.ns_live_session_students p
+ set first_joined_at=coalesce(p.first_joined_at,now())
+ from public.ns_live_sessions v
+ where p.session_id=p_session_id and p.student_id=p_student_id and v.id=p.session_id
+ and v.status='active' and (p.first_joined_at is not null or now()<=v.late_until);
+ if not found then return jsonb_build_object('ok',false,'message','Le délai de 10 minutes est dépassé ou la séance est terminée.'); end if;
+ select jsonb_build_object('ok',true,'session_id',v.id,'room_name',v.room_name,'student_name',s.child_name)
+ into result from public.ns_live_sessions v
+ join public.ns_live_session_students p on p.session_id=v.id and p.student_id=p_student_id
+ join public.students s on s.id=p.student_id
+ where v.id=p_session_id and v.status='active';
+ return coalesce(result,jsonb_build_object('ok',false,'message','Séance introuvable.'));
+end; $;
 
 create or replace function public.ns_teacher_end_live_session(p_session_id uuid)
 returns jsonb language plpgsql security definer set search_path=public
@@ -82,7 +106,9 @@ revoke all on function public.ns_teacher_start_live_session(uuid[]) from public,
 revoke all on function public.ns_teacher_live_room(uuid) from public,anon;
 revoke all on function public.ns_student_live_invitation(uuid,text) from public;
 revoke all on function public.ns_teacher_end_live_session(uuid) from public,anon;
+revoke all on function public.ns_student_live_join(uuid,uuid,text) from public;
 grant execute on function public.ns_teacher_start_live_session(uuid[]) to authenticated;
 grant execute on function public.ns_teacher_live_room(uuid) to authenticated;
 grant execute on function public.ns_student_live_invitation(uuid,text) to anon,authenticated;
 grant execute on function public.ns_teacher_end_live_session(uuid) to authenticated;
+grant execute on function public.ns_student_live_join(uuid,uuid,text) to anon,authenticated;
