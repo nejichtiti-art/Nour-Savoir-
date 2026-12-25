@@ -12,11 +12,11 @@ Dans Supabase > Edge Functions > Secrets, définir :
 - JAAS_API_KEY_ID : Key ID (kid) de la clé ajoutée à JaaS
 - JAAS_PRIVATE_KEY : contenu PEM complet de la clé privée, avec les retours à la ligne.
 
-Ne jamais envoyer la clé privée dans un chat, ni l'ajouter à GitHub ou à config.js.
+Ne jamais envoyer la clé privée dans un chat, ni l'ajouter à GitHub ou à config.js. Si elle est au format RSA PEM classique (BEGIN RSA PRIVATE KEY), la convertir au format PKCS#8 attendu par le serveur avec OpenSSL :\n\n    openssl pkcs8 -topk8 -nocrypt -in jaasauth.key -out jaasauth.pk8\n\nPuis copier le contenu de jaasauth.pk8 dans le secret JAAS_PRIVATE_KEY.
 
 ## 3. Déployer
 1. Exécuter NOUR_LIVE_SETUP.sql dans Supabase SQL Editor.
-2. Déployer l'Edge Function jaas-token depuis supabase/functions/jaas-token.
+2. Depuis le dossier du projet, déployer avec : supabase functions deploy jaas-token
 3. Vérifier que les secrets Supabase sont présents.
 4. Tester avec un élève de test et un appareil séparé. Autoriser caméra et micro dans le navigateur.
 
