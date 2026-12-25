@@ -112,3 +112,6 @@ grant execute on function public.ns_teacher_live_room(uuid) to authenticated;
 grant execute on function public.ns_student_live_invitation(uuid,text) to anon,authenticated;
 grant execute on function public.ns_teacher_end_live_session(uuid) to authenticated;
 grant execute on function public.ns_student_live_join(uuid,uuid,text) to anon,authenticated;
+
+-- Rafraîchir le cache des fonctions RPC de Supabase/PostgREST.
+notify pgrst, 'reload schema';
