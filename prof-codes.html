@@ -71,7 +71,7 @@ button,input,select{font:inherit}button{cursor:pointer}.orb{position:fixed;z-ind
 <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button class="primary" id="liveStart" type="button" disabled>🎥 Démarrer la visioconférence</button><span class="status" id="liveStatus" aria-live="polite">Sélectionnez les élèves à inviter.</span></div>
 <div id="liveRoomWrap" hidden style="margin-top:20px">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px"><b>🔴 Salle en direct</b><span id="liveTimer" class="soft-label">Retard autorisé : 10 minutes</span></div>
-<div id="liveVideo" style="width:100%;height:min(68vh,620px);min-height:420px;background:#171426;border-radius:18px;overflow:hidden"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="secondary" id="liveMuteAll" type="button">🔇 Couper tous les micros</button><button class="secondary" id="liveStopAllVideo" type="button">📷 Couper toutes les caméras</button></div><div id="liveVideo" style="width:100%;height:min(68vh,620px);min-height:420px;background:#171426;border-radius:18px;overflow:hidden"></div>
 <button class="secondary" id="liveEnd" type="button" style="margin-top:12px;color:#b33d59;border-color:#f0d7df">Terminer le cours pour tout le monde</button>
 </div></div>
 <p class="panel-desc" style="margin-top:14px">Les élèves peuvent rejoindre jusqu’à 10 minutes après le démarrage. Passé ce délai, leur accès est fermé.</p>
@@ -173,12 +173,14 @@ $('#liveStart').onclick=async()=>{
   toast('Visioconférence lancée 🎥');
  }catch(e){if(liveSessionId){try{await window.nsSupabase.rpc('ns_teacher_end_live_session',{p_session_id:liveSessionId})}catch(_){}liveSessionId=null}liveStatus('Erreur : '+(e.message||'impossible de démarrer'));console.error(e);btn.disabled=false}
 };
+$('#liveMuteAll').onclick=()=>{if(liveApi){liveApi.executeCommand('muteEveryone','audio');liveStatus('Les micros des participants ont été coupés.')}};
+$('#liveStopAllVideo').onclick=()=>{if(liveApi){liveApi.executeCommand('muteEveryone','video');liveStatus('Les caméras des participants ont été coupées.')}};
 $('#liveEnd').onclick=async()=>{
  if(!liveSessionId)return;
  const btn=$('#liveEnd');btn.disabled=true;
  try{
   const {data,error}=await window.nsSupabase.rpc('ns_teacher_end_live_session',{p_session_id:liveSessionId});if(error)throw error;if(!data?.ok)throw new Error(data?.message||'Fermeture impossible.');
-  if(liveApi){liveApi.executeCommand('hangup');liveApi.dispose();liveApi=null}
+  if(liveApi){try{liveApi.executeCommand('endConference')}catch(_){}liveApi.executeCommand('hangup');liveApi.dispose();liveApi=null}
   $('#liveRoomWrap').hidden=true;liveSessionId=null;$('#liveStart').disabled=liveSelected.size===0;
   liveStatus('Cours terminé pour tous les participants.');toast('Séance terminée.');
  }catch(e){liveStatus('Erreur : '+e.message);console.error(e)}finally{btn.disabled=false}
