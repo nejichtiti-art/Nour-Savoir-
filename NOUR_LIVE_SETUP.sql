@@ -57,9 +57,10 @@ as $$
 declare result jsonb;
 begin
  if not exists(select 1 from public.students where id=p_student_id and upload_token=p_upload_token) then return jsonb_build_object('ok',false,'message','Accès élève invalide.'); end if;
- select jsonb_build_object('ok',true,'session_id',v.id,'room_name',v.room_name,'started_at',v.started_at,'late_until',v.late_until,
+ select jsonb_build_object('ok',true,'session_id',v.id,'room_name',v.room_name,'student_name',s.child_name,'started_at',v.started_at,'late_until',v.late_until,
  'status',case when v.status='ended' then 'ended' when now()>v.late_until then 'expired' else 'active' end)
  into result from public.ns_live_sessions v join public.ns_live_session_students p on p.session_id=v.id
+ join public.students s on s.id=p.student_id
  where p.student_id=p_student_id order by v.started_at desc limit 1;
  return coalesce(result,jsonb_build_object('ok',true,'status','none'));
 end; $$;
