@@ -150,15 +150,21 @@ async function loadLiveStudents(){
 }
 async function openTeacherLive(sessionId){
  const {data,error}=await window.nsSupabase.functions.invoke('nour-live',{body:{action:'teacher',session_id:sessionId}});
- if(error)throw error;if(!data?.room_url)throw new Error(data?.error||'Impossible de préparer la salle Digital Samba.');
+ if(error)throw error;
+ if(!data?.room_slug||!data?.token)throw new Error(data?.error||'Impossible de préparer la salle Digital Samba.');
+ const sdk=await import('https://esm.sh/@digitalsamba/embedded-sdk');
+ const DigitalSambaEmbedded=sdk.default||sdk.DigitalSambaEmbedded;
+ if(!DigitalSambaEmbedded?.createControl)throw new Error('Le lecteur vidéo Digital Samba n’a pas pu être chargé.');
  $('#liveRoomWrap').hidden=false;
  const host=$('#liveVideo');host.innerHTML='';
- const frame=document.createElement('iframe');
- frame.src=data.room_url;frame.title='Visioconférence NOUR & SAVOIR';
- frame.allow='camera; microphone; display-capture; autoplay; fullscreen';
- frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
- frame.style.cssText='width:100%;height:100%;min-height:420px;border:0;border-radius:18px;background:#171426';
- host.appendChild(frame);liveApi=frame;
+ liveApi=DigitalSambaEmbedded.createControl({
+  team:data.team_name||'nour-savoir',
+  room:data.room_slug,
+  token:data.token,
+  root:host,
+  roomSettings:{username:data.display_name||'Professeure',appLanguage:'fr',videoEnabled:true,audioEnabled:true,showToolbar:true,showTopbar:true,joinScreenEnabled:true}
+ });
+ liveApi.load({reportErrors:true,frameAttributes:{title:'Classe virtuelle NOUR & SAVOIR',allow:'camera; microphone; display-capture; autoplay; fullscreen'}});
 }
 $('#liveStart').onclick=async()=>{
  if(!teacherReady||!liveSelected.size)return;
@@ -177,7 +183,7 @@ $('#liveEnd').onclick=async()=>{
  const btn=$('#liveEnd');btn.disabled=true;
  try{
   const {data,error}=await window.nsSupabase.rpc('ns_teacher_end_live_session',{p_session_id:liveSessionId});if(error)throw error;if(!data?.ok)throw new Error(data?.message||'Fermeture impossible.');
-  if(liveApi){liveApi.remove();liveApi=null}
+  if(liveApi){liveApi=null}
   $('#liveVideo').innerHTML='';$('#liveRoomWrap').hidden=true;liveSessionId=null;$('#liveStart').disabled=liveSelected.size===0;
   liveStatus('Cours terminé pour tous les participants.');toast('Séance terminée.');
  }catch(e){liveStatus('Erreur : '+e.message);console.error(e)}finally{btn.disabled=false}
