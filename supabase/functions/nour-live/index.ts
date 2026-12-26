@@ -66,7 +66,6 @@ Deno.serve(async (req: Request) => {
       if (liveError || !live?.ok) return json(403, { error: live?.message || "Séance inaccessible." });
 
       roomId = live.digital_samba_room_id || "";
-      roomUrlSlug = live.room_name;
       displayName = "Professeure";
       role = "moderator";
       externalId = "teacher-" + userData.user.id;
@@ -77,7 +76,6 @@ Deno.serve(async (req: Request) => {
           headers: { "Authorization": "Bearer " + developerKey, "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({
             privacy: "private",
-            friendly_url: roomUrlSlug,
             description: "Cours privé NOUR & SAVOIR",
             roles: ["moderator", "attendee"],
             default_role: "attendee",
@@ -98,7 +96,6 @@ Deno.serve(async (req: Request) => {
           return json(502, { error: "Digital Samba n'a pas pu créer la salle. Vérifie le compte et le forfait." });
         }
         roomId = String(created.id);
-        roomUrlSlug = String(created.friendly_url || roomUrlSlug);
         const { data: saved, error: saveError } = await supabase.rpc("ns_teacher_set_live_room", { p_session_id: sessionId, p_room_id: roomId });
         if (saveError || !saved?.ok) return json(500, { error: saved?.message || "La salle a été créée mais son association a échoué." });
       }
@@ -116,8 +113,7 @@ Deno.serve(async (req: Request) => {
     }
 
     const token = await signRoomToken(teamId, developerKey, roomId, displayName, role, externalId);
-    const slug = roomUrlSlug || roomId;
-    const roomUrl = "https://nour-savoir.digitalsamba.com/" + encodeURIComponent(slug) + "?token=" + encodeURIComponent(token);
+    const roomUrl = "https://nour-savoir.digitalsamba.com/" + encodeURIComponent(roomId) + "?token=" + encodeURIComponent(token);
     return json(200, { room_url: roomUrl, room_id: roomId, display_name: displayName });
   } catch (error) {
     console.error("nour-live:", error);
