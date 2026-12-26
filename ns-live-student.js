@@ -20,9 +20,8 @@
  let joinedSession=null,frame=null,pollHandle=null,joining=false;
  const say=t=>{notice.textContent=t};
  function closeRoom(){
-  if(frame){frame.remove();frame=null}
   if(video){video.innerHTML='';video.style.display='none'}
-  joinedSession=null;
+  frame=null;joinedSession=null;
  }
  async function join(invite){
   if(joining)return;joining=true;
@@ -32,15 +31,21 @@
     body:{action:'student',session_id:invite.session_id,student_id:session.student_id,upload_token:session.upload_token}
    });
    if(error)throw error;
-   if(!data?.room_url)throw new Error(data?.error||'Invitation invalide ou délai dépassé.');
+   if(!data?.room_slug||!data?.token)throw new Error(data?.error||'Invitation invalide ou délai dépassé.');
    if(globalMode){window.location.href='eleve-visio.html?session='+encodeURIComponent(invite.session_id);return}
+   const sdk=await import('https://esm.sh/@digitalsamba/embedded-sdk');
+   const DigitalSambaEmbedded=sdk.default||sdk.DigitalSambaEmbedded;
+   if(!DigitalSambaEmbedded?.createControl)throw new Error('Le lecteur vidéo Digital Samba n’a pas pu être chargé.');
    video.style.display='block';video.innerHTML='';
-   frame=document.createElement('iframe');frame.src=data.room_url;
-   frame.title='Classe virtuelle NOUR & SAVOIR';
-   frame.allow='camera; microphone; display-capture; autoplay; fullscreen';
-   frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
-   frame.style.cssText='width:100%;height:100%;min-height:420px;border:0;border-radius:18px;background:#171426';
-   video.appendChild(frame);joinedSession=invite.session_id;
+   const control=DigitalSambaEmbedded.createControl({
+    team:data.team_name||'nour-savoir',
+    room:data.room_slug,
+    token:data.token,
+    root:video,
+    roomSettings:{username:data.display_name||'Élève',appLanguage:'fr',videoEnabled:true,audioEnabled:true,showToolbar:true,showTopbar:true,joinScreenEnabled:true}
+   });
+   control.load({reportErrors:true,frameAttributes:{title:'Classe virtuelle NOUR & SAVOIR',allow:'camera; microphone; display-capture; autoplay; fullscreen'}});
+   frame=control;joinedSession=invite.session_id;
    action.innerHTML='';say('Tu es dans la classe virtuelle. Bienvenue !');
   }catch(e){
    say(e.message||'Impossible de rejoindre la salle.');
