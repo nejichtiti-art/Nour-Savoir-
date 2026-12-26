@@ -1,2 +1,10 @@
+project_id = "rlgadazpbbvjcdrfqsob"
+
 [functions.jaas-token]
+verify_jwt = false
+
+[functions.nour-live-token]
+verify_jwt = false
+
+[functions.nour-live]
 verify_jwt = false
