@@ -88,7 +88,7 @@ Deno.serve(async (req: Request) => {
 
       if (!roomId || !roomSlug) {
         // Digital Samba expects Basic-style credentials encoded as
-        // Base64(teamId:developerKey) in its Bearer Authorization header.
+        // Base64(teamId:developerKey) in the HTTP Basic Authorization header.
         const apiAuthorization = btoa(teamId + ":" + developerKey);
         const response = await fetch("https://api.digitalsamba.com/api/v1/rooms", {
           method: "POST",
