@@ -93,7 +93,7 @@ Deno.serve(async (req: Request) => {
         const response = await fetch("https://api.digitalsamba.com/api/v1/rooms", {
           method: "POST",
           headers: {
-            "Authorization": "Bearer " + apiAuthorization,
+            "Authorization": "Basic " + apiAuthorization,
             "Content-Type": "application/json",
             "Accept": "application/json",
           },
@@ -102,14 +102,7 @@ Deno.serve(async (req: Request) => {
             description: "Cours privé NOUR & SAVOIR",
             roles: ["moderator", "attendee"],
             default_role: "attendee",
-            language: "fr",
-            whiteboard_enabled: true,
-            screenshare_enabled: true,
             chat_enabled: true,
-            chat_reactions_enabled: true,
-            raise_hand_enabled: true,
-            end_session_enabled: true,
-            join_screen_enabled: true,
           }),
         });
         const created = await response.json().catch(() => ({}));
@@ -150,9 +143,9 @@ Deno.serve(async (req: Request) => {
     }
 
     const token = await signRoomToken(teamId, developerKey, roomSlug, displayName, role, externalId);
-    const roomUrl = "https://nour-savoir.digitalsamba.com/" + encodeURIComponent(roomSlug);
     return json(200, {
-      room_url: roomUrl,
+      team_name: "nour-savoir",
+      room_slug: roomSlug,
       token,
       room_id: roomId,
       display_name: displayName,
