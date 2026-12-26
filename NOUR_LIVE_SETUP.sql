@@ -1,4 +1,4 @@
--- NOUR LIVE — invitations sécurisées et sessions vidéo JaaS
+-- NOUR LIVE — invitations sécurisées et sessions vidéo intégrées Digital Samba
 -- À exécuter dans Supabase SQL Editor après les migrations existantes.
 create extension if not exists pgcrypto;
 create table if not exists public.ns_live_sessions (
