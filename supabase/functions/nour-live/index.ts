@@ -54,7 +54,6 @@ Deno.serve(async (req: Request) => {
     });
 
     let roomId = "";
-    let roomUrlSlug = "";
     let displayName = "";
     let role = "attendee";
     let externalId = "";
