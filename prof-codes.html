@@ -61,7 +61,23 @@ button,input,select{font:inherit}button{cursor:pointer}.orb{position:fixed;z-ind
 <section class="page" id="page-codes"><h1 class="page-title">Créer les accès d'une famille ✨</h1><p class="page-lead">Un code personnel pour l'enfant et un code distinct pour son parent. Le bon parcours sera ouvert automatiquement.</p><div class="form-card"><div class="soft-label">NOUVELLE FAMILLE</div><h2 style="font:800 21px 'Baloo 2';margin:5px 0 17px">Commençons par faire connaissance</h2><div class="form-grid"><div class="field"><label>Nom du parent</label><input id="parent" placeholder="Ex. Samira"></div><div class="field"><label>Prénom de l'enfant</label><input id="child" placeholder="Ex. Lina"></div><div class="field full"><label>Choisir le parcours de l'enfant</label><div class="track-options"><button class="track-option selected" data-track="coran"><b>📖 Apprentissage du Coran</b><small>Lecture, sourates et mémorisation</small></button><button class="track-option" data-track="arabe"><b>🔤 Apprentissage de l'arabe</b><small>Alphabet, lecture et vocabulaire</small></button></div></div><div class="field full"><button class="primary" id="create">Générer les deux codes ✨</button><div class="status" id="createStatus">Les codes ne seront affichés qu'après confirmation de leur enregistrement.</div></div></div><div class="result" id="result"><h3>🎉 Les deux accès sont prêts !</h3><p style="font-size:11px;color:#837b99;margin:0">Transmettez chaque code à la bonne personne.</p><div class="code-caption">CODE PERSONNEL DE L'ÉLÈVE</div><div class="code-row"><div class="code-box" id="studentCode"></div><button class="secondary" data-copy="studentCode">Copier</button></div><div class="code-caption">CODE PERSONNEL DU PARENT</div><div class="code-row"><div class="code-box" id="parentCode"></div><button class="secondary" data-copy="parentCode">Copier</button></div><button class="secondary" id="copyBoth" style="margin-top:13px">Copier les deux codes</button></div></div>
 <div class="panel" style="max-width:820px;margin-top:15px"><h3>Comment ça fonctionne ?</h3><p class="panel-desc">Chaque membre de la famille a son propre accès.</p><div class="action-list"><div class="action"><span class="action-icon" style="background:#eee8ff">👧</span><span><b>Espace élève</b><small>Accède uniquement à son parcours d'apprentissage.</small></span></div><div class="action"><span class="action-icon" style="background:#e8f7ff">👨‍👩‍👧</span><span><b>Espace parent</b><small>Gère les informations et le suivi familial.</small></span></div></div></div></section>
 <section class="page" id="page-students"><h1 class="page-title">Gestion des élèves 👩‍👧</h1><p class="page-lead">Centralisez les familles, leurs parcours et leurs accès.</p><div class="panel"><h3>Ajouter une famille</h3><p class="panel-desc">La création des accès est disponible ici.</p><button class="primary" data-go="codes">＋ Créer les accès d'une famille</button></div><div class="panel" style="margin-top:15px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h3>Mes élèves</h3><p class="panel-desc">Liste privée des familles créées par votre compte.</p></div><button class="secondary" id="refreshStudents" type="button">↻ Actualiser</button></div><div id="studentsStatus" class="status" aria-live="polite">La liste se chargera après activation de la fonction SQL.</div><div id="studentsList" style="overflow:auto;margin-top:12px"></div></div></section>
-<section class="page" id="page-planning"><h1 class="page-title">Planning & cours 🗓️</h1><p class="page-lead">Organisez les séances et vos disponibilités.</p><div class="locked">🚧 Ce module sera relié à un vrai calendrier de disponibilités et de réservations. Aucun créneau fictif n'est affiché.</div></section>
+<section class="page" id="page-planning">
+<h1 class="page-title">Planning & cours 🗓️</h1><p class="page-lead">Publiez vos créneaux réels et retrouvez les réservations des familles.</p>
+<div class="panel" style="max-width:980px">
+<h3>✨ Publier une disponibilité</h3><p class="panel-desc">Les familles ne verront que les créneaux libres que vous publiez ici.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end">
+<div class="field"><label for="slotStart">Date et heure de début</label><input id="slotStart" type="datetime-local" required></div>
+<div class="field"><label for="slotDuration">Durée</label><select id="slotDuration"><option value="30">30 minutes</option><option value="60">1 heure</option></select></div>
+<div class="field"><label for="slotTrack">Parcours</label><select id="slotTrack"><option value="coran">Coran</option><option value="arabe">Arabe</option><option value="both">Les deux parcours</option></select></div>
+</div>
+<button class="primary" id="publishSlot" type="button">＋ Publier ce créneau</button><div class="status" id="slotFormStatus" role="status" aria-live="polite"></div>
+</div>
+<div class="panel" style="max-width:980px;margin-top:15px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h3>🟢 Mes disponibilités</h3><p class="panel-desc">Créneaux à venir publiés pour les familles.</p></div><button class="secondary" id="refreshPlanning" type="button">↻ Actualiser</button></div>
+<div id="planningSlots" class="locked">Connectez-vous pour charger vos disponibilités.</div>
+</div>
+<div class="panel" style="max-width:980px;margin-top:15px"><h3>📚 Cours réservés</h3><p class="panel-desc">Les réservations confirmées par les familles apparaîtront ici.</p><div id="planningLessons" class="locked">Les cours réservés seront affichés ici.</div></div>
+</section>
 <section class="page" id="page-lessons"><h1 class="page-title">Leçons, exercices & devoirs 📚</h1><p class="page-lead">Préparez vos fiches, envoyez les PDF et récupérez les copies des élèves.</p><div class="panel" style="max-width:820px"><h3>📄 Devoirs & copies</h3><p class="panel-desc">Envoyez un PDF à un ou plusieurs élèves, puis retrouvez leurs photos et envoyez une correction.</p><a href="prof-devoirs.html" class="primary" style="display:inline-block;text-decoration:none">Ouvrir les devoirs & copies →</a></div><div class="locked" style="margin-top:15px">🚧 Le créateur de leçons interactives et les évaluations automatiques seront ajoutés dans une étape suivante.</div></section>
 <section class="page" id="page-video">
 <h1 class="page-title">Visioconférences 🎥</h1><p class="page-lead">Sélectionnez les élèves invités, puis démarrez leur cours en salle commune.</p>
@@ -117,11 +133,93 @@ button,input,select{font:inherit}button{cursor:pointer}.orb{position:fixed;z-ind
 <script>
 let teacherReady=false,selectedTrack='coran';
 const $=s=>document.querySelector(s),toast=(m)=>{const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)};
-function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('#page-'+page)?.classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const labels={home:"Vue d'ensemble",students:"Gestion des élèves",codes:"Créer des accès",planning:"Planning & cours",lessons:"Leçons & exercices",video:"Visioconférences",finance:"Finances"};$('#crumb').textContent=labels[page]||'Tour de contrôle';$('#sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});if(page==='students'&&teacherReady)loadStudents();if(page==='video'&&teacherReady)loadLiveStudents()}
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('#page-'+page)?.classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const labels={home:"Vue d'ensemble",students:"Gestion des élèves",codes:"Créer des accès",planning:"Planning & cours",lessons:"Leçons & exercices",video:"Visioconférences",finance:"Finances"};$('#crumb').textContent=labels[page]||'Tour de contrôle';$('#sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});if(page==='students'&&teacherReady)loadStudents();if(page==='planning'&&teacherReady)loadPlanning();if(page==='video'&&teacherReady)loadLiveStudents()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
 $('#refreshStudents').onclick=loadStudents;
 $('#signin').onclick=async()=>{const err=$('#authError');err.textContent='Connexion en cours…';$('#signin').disabled=true;try{await NSAccess.teacherSignIn($('#email').value.trim(),$('#password').value);teacherReady=true;loadStudents();$('#authScreen').style.display='none';toast('Bienvenue dans votre tour de contrôle ✨')}catch(e){err.textContent=e.message||'Connexion refusée. Vérifiez vos identifiants et le rôle professeure.';console.error(e)}finally{$('#signin').disabled=false}};
 $('#password').addEventListener('keydown',e=>{if(e.key==='Enter')$('#signin').click()});async function loadStudents(){const status=$('#studentsStatus'),list=$('#studentsList'),btn=$('#refreshStudents');if(!teacherReady){status.textContent='Connectez-vous avec le compte professeure.';return}btn.disabled=true;status.textContent='Chargement des élèves…';list.innerHTML='';try{const {data,error}=await window.nsSupabase.rpc('ns_teacher_list_students');if(error)throw error;const rows=Array.isArray(data)?data:[];if(!rows.length){status.textContent='Aucune famille enregistrée pour le moment.';return}status.textContent=rows.length+' famille(s) enregistrée(s).';const studentCount=$('#homeStudentCount');if(studentCount)studentCount.textContent=String(rows.length);const accessCount=$('#homeAccessCount');if(accessCount)accessCount.textContent=String(rows.reduce((n,row)=>n+(row.student_access_active?1:0)+(row.parent_access_active?1:0),0));const table=document.createElement('table');table.style.cssText='width:100%;border-collapse:collapse;min-width:560px';table.innerHTML='<thead><tr><th style="text-align:left;padding:10px;border-bottom:1px solid #eee">Enfant</th><th style="text-align:left;padding:10px;border-bottom:1px solid #eee">Parent</th><th style="text-align:left;padding:10px;border-bottom:1px solid #eee">Parcours</th><th style="text-align:left;padding:10px;border-bottom:1px solid #eee">Accès</th><th style="text-align:left;padding:10px;border-bottom:1px solid #eee">Création</th></tr></thead><tbody></tbody>';const body=table.querySelector('tbody');rows.forEach(row=>{const tr=document.createElement('tr');tr.style.borderBottom='1px solid #f0edf5';const vals=[row.child_name,row.parent_name,row.track==='coran'?'📖 Coran':'🔤 Arabe',(row.student_access_active?'Élève ✓':'Élève —')+' · '+(row.parent_access_active?'Parent ✓':'Parent —'),new Date(row.created_at).toLocaleDateString('fr-FR')];vals.forEach(v=>{const td=document.createElement('td');td.textContent=v;td.style.padding='12px 10px';tr.appendChild(td)});body.appendChild(tr)});list.appendChild(table)}catch(e){status.textContent='Impossible de charger la liste : '+(e.message||'erreur Supabase')+'. Vérifiez que le SQL de consultation a bien été exécuté.';console.error(e)}finally{btn.disabled=false}}
+function localDateTimeValue(date){
+ const d=new Date(date.getTime()-date.getTimezoneOffset()*60000);
+ return d.toISOString().slice(0,16);
+}
+const slotStartInput=document.querySelector('#slotStart');
+if(slotStartInput)slotStartInput.min=localDateTimeValue(new Date(Date.now()+5*60*1000));
+function dateRangeLabel(start,end){
+ const a=new Date(start),b=new Date(end);
+ return a.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' · '+a.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+' – '+b.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+}
+async function loadPlanning(){
+ const slotsBox=$('#planningSlots'),lessonsBox=$('#planningLessons'),refresh=$('#refreshPlanning');
+ if(!teacherReady){slotsBox.textContent='Connectez-vous avec le compte professeure.';return}
+ refresh.disabled=true;slotsBox.textContent='Chargement des disponibilités…';lessonsBox.textContent='Chargement des réservations…';
+ try{
+  const [{data:userData,error:userError},{data:slots,error:slotsError},{data:lessons,error:lessonsError},{data:students,error:studentsError}]=await Promise.all([
+   window.nsSupabase.auth.getUser(),
+   window.nsSupabase.from('ns_availability').select('id,starts_at,ends_at,track,status').gte('ends_at',new Date().toISOString()).order('starts_at').limit(50),
+   window.nsSupabase.from('ns_lessons').select('id,student_id,title,starts_at,ends_at,status,slot_id').gte('ends_at',new Date().toISOString()).neq('status','cancelled').order('starts_at').limit(50),
+   window.nsSupabase.rpc('ns_teacher_list_students')
+  ]);
+  if(userError)throw userError;if(!userData?.user)throw new Error('Session professeure introuvable.');
+  if(slotsError)throw slotsError;if(lessonsError)throw lessonsError;if(studentsError)throw studentsError;
+  const studentNames=new Map((students||[]).map(s=>[s.student_id,s.child_name]));
+  if(!slots?.length){slotsBox.innerHTML='<div class="locked">Aucun créneau futur publié. Ajoutez votre première disponibilité ci-dessus.</div>'}
+  else{
+   slotsBox.innerHTML='';
+   slots.forEach(slot=>{
+    const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 0;border-bottom:1px solid #eee9f8';
+    const details=document.createElement('div');
+    const title=document.createElement('b');title.textContent=dateRangeLabel(slot.starts_at,slot.ends_at);
+    const meta=document.createElement('div');meta.className='panel-desc';meta.style.margin='4px 0 0';meta.textContent=(slot.track==='both'?'Coran et arabe':slot.track==='coran'?'Coran':'Arabe')+' · '+(slot.status==='available'?'Disponible':slot.status==='booked'?'Réservé':'Bloqué');
+    details.append(title,meta);row.appendChild(details);
+    if(slot.status==='available'){
+     const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='Retirer';remove.onclick=async()=>{
+      remove.disabled=true;
+      try{const {error}=await window.nsSupabase.from('ns_availability').delete().eq('id',slot.id).eq('status','available');if(error)throw error;await loadPlanning()}
+      catch(e){$('#slotFormStatus').textContent='Impossible de retirer ce créneau : '+(e.message||'erreur');remove.disabled=false}
+     };row.appendChild(remove);
+    }
+    slotsBox.appendChild(row);
+   });
+  }
+  if(!lessons?.length){lessonsBox.innerHTML='<div class="locked">Aucun cours réservé à venir pour le moment.</div>'}
+  else{
+   lessonsBox.innerHTML='';
+   lessons.forEach(lesson=>{
+    const row=document.createElement('div');row.style.cssText='padding:13px 0;border-bottom:1px solid #eee9f8';
+    const title=document.createElement('b');title.textContent=studentNames.get(lesson.student_id)||'Élève';
+    const meta=document.createElement('div');meta.className='panel-desc';meta.style.margin='4px 0 0';meta.textContent=(lesson.title||'Cours')+' · '+dateRangeLabel(lesson.starts_at,lesson.ends_at)+' · '+(lesson.status==='confirmed'?'Confirmé':lesson.status==='completed'?'Terminé':'En attente');
+    row.append(title,meta);lessonsBox.appendChild(row);
+   });
+  }
+ }catch(e){
+  slotsBox.textContent='Impossible de charger le planning : '+(e.message||'erreur de connexion');
+  lessonsBox.textContent='Les réservations ne sont pas disponibles pour le moment.';
+  console.error('NOUR & SAVOIR planning:',e);
+ }finally{refresh.disabled=false}
+}
+$('#refreshPlanning').onclick=loadPlanning;
+$('#publishSlot').onclick=async()=>{
+ const button=$('#publishSlot'),status=$('#slotFormStatus'),startValue=$('#slotStart').value,duration=Number($('#slotDuration').value),track=$('#slotTrack').value;
+ if(!teacherReady){status.textContent='Connectez-vous avec le compte professeure.';return}
+ const start=new Date(startValue);
+ if(!startValue||Number.isNaN(start.getTime())||start<=new Date()){status.textContent='Choisissez une date future valide.';return}
+ if(![30,60].includes(duration)||!['coran','arabe','both'].includes(track)){status.textContent='Vérifiez la durée et le parcours.';return}
+ const end=new Date(start.getTime()+duration*60000),startIso=start.toISOString(),endIso=end.toISOString();
+ button.disabled=true;status.textContent='Vérification du créneau…';
+ try{
+  const {data:userData,error:userError}=await window.nsSupabase.auth.getUser();if(userError)throw userError;if(!userData?.user)throw new Error('Session professeure introuvable.');
+  const {data:overlap,error:overlapError}=await window.nsSupabase.from('ns_availability').select('id').lt('starts_at',endIso).gt('ends_at',startIso).limit(1);
+  if(overlapError)throw overlapError;
+  if(overlap?.length){status.textContent='Un créneau existe déjà sur cette période. Choisissez un autre horaire.';return}
+  const {error}=await window.nsSupabase.from('ns_availability').insert({teacher_id:userData.user.id,starts_at:startIso,ends_at:endIso,track,status:'available'});
+  if(error)throw error;
+  status.textContent='Disponibilité publiée ! Les familles peuvent maintenant la réserver.';
+  $('#slotStart').value='';$('#slotStart').min=localDateTimeValue(new Date(Date.now()+5*60*1000));
+  await loadPlanning();
+ }catch(e){status.textContent='Erreur : '+(e.message||'publication impossible');console.error(e)}
+ finally{button.disabled=false}
+};
+
 
 let liveStudents=[],liveSelected=new Set(),liveSessionId=null;
 function liveStatus(text){const el=$('#liveStatus');if(el)el.textContent=text}
