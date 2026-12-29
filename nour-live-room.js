@@ -175,14 +175,18 @@
       if (params.get("preview") === "1") {
         endButton.hidden = true;
         loading?.remove();
-        const previewStudent = { identity: "student-preview", name: "Élève", isLocal: true };
-        const previewTeacher = { identity: "teacher-preview", name: "Professeure", isLocal: false };
+        const previewLocal = role === "teacher"
+          ? { identity: "teacher-preview", name: "Professeure", isLocal: true }
+          : { identity: "student-preview", name: "Élève", isLocal: true };
+        const previewRemote = role === "teacher"
+          ? { identity: "student-preview", name: "Élève", isLocal: false }
+          : { identity: "teacher-preview", name: "Professeure", isLocal: false };
         room = {
-          localParticipant: previewStudent,
-          remoteParticipants: new Map([[previewTeacher.identity, previewTeacher]])
+          localParticipant: previewLocal,
+          remoteParticipants: new Map([[previewRemote.identity, previewRemote]])
         };
-        ensureTile(previewStudent);
-        ensureTile(previewTeacher);
+        ensureTile(previewLocal);
+        ensureTile(previewRemote);
         refreshPeople();
         setButtonsEnabled(false);
         say("Aperçu de l’interface uniquement : aucune caméra ni connexion réelle n’est activée.");
