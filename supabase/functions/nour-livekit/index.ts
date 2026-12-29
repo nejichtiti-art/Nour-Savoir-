@@ -21,10 +21,6 @@ function json(status: number, body: Record<string, unknown>, origin: string | nu
   });
 }
 
-function roomNameFor(sessionId: string) {
-  return "nour-" + sessionId.toLowerCase().replace(/[^a-z0-9-]/g, "");
-}
-
 function livekitHttpUrl(url: string) {
   return url.trim().replace(/^wss:/i, "https:").replace(/^ws:/i, "http:").replace(/\/+$/, "");
 }
@@ -80,7 +76,8 @@ Deno.serve(async (req: Request) => {
       }
       const name = "Professeure";
       const identity = "teacher-" + userData.user.id;
-      const roomName = roomNameFor(sessionId);
+      const roomName = String(live.room_name || "");
+      if (!roomName) return json(500, { error: "Cette séance ne possède pas de salle vidéo valide." }, origin);
       const accessToken = new AccessToken(livekitKey, livekitSecret, {
         identity,
         name,
@@ -104,7 +101,7 @@ Deno.serve(async (req: Request) => {
       const uploadToken = String(body?.upload_token || "");
       if (!studentId || !uploadToken) return json(401, { error: "Reconnecte-toi avec ton code élève." }, origin);
 
-      const { data: joined, error: joinError } = await supabase.rpc("ns_student_live_join", {
+      const { data: joined, error: joinError } = await supabase.rpc("ns_livekit_student_join", {
         p_session_id: sessionId,
         p_student_id: studentId,
         p_upload_token: uploadToken,
@@ -115,7 +112,8 @@ Deno.serve(async (req: Request) => {
 
       const name = String(joined.student_name || "Élève").slice(0, 60);
       const identity = "student-" + studentId;
-      const roomName = roomNameFor(sessionId);
+      const roomName = String(joined.room_name || "");
+      if (!roomName) return json(500, { error: "Cette séance ne possède pas de salle vidéo valide." }, origin);
       const accessToken = new AccessToken(livekitKey, livekitSecret, {
         identity,
         name,
@@ -133,6 +131,13 @@ Deno.serve(async (req: Request) => {
 
     const { data: userData, error: authError } = await supabase.auth.getUser();
     if (authError || !userData.user) return json(401, { error: "Connexion professeure requise." }, origin);
+    const { data: live, error: liveError } = await supabase.rpc("ns_teacher_live_room", {
+      p_session_id: sessionId,
+    });
+    if (liveError || !live?.ok) {
+      return json(403, { error: live?.message || "Cette séance n’est pas accessible à ce compte." }, origin);
+    }
+
     const { data: ended, error: endError } = await supabase.rpc("ns_teacher_end_live_session", {
       p_session_id: sessionId,
     });
@@ -148,7 +153,7 @@ Deno.serve(async (req: Request) => {
           apiKey: livekitKey,
           secret: livekitSecret,
         });
-        await api.room.deleteRoom(roomNameFor(sessionId));
+        await api.room.deleteRoom(String(live.room_name || ""));
         roomClosed = true;
       } catch (error) {
         console.error("NOUR LIVE room close:", error);
