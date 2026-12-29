@@ -168,7 +168,10 @@
       endButton.hidden = role !== "teacher";
       leaveButton.hidden = role === "teacher";
       $("#backLink").href = role === "teacher" ? "prof-codes.html" : "eleve-visio.html";
-      $("#roomSubtitle").textContent = role === "teacher" ? "Espace professeure · séance en direct" : "Espace élève · rejoins ta professeure dans la classe.";
+      $("#roomTitle").textContent = role === "teacher" ? "Ta salle de cours est prête" : "Bienvenue dans ta classe !";
+      $("#roomSubtitle").textContent = role === "teacher" ? "Espace professeure · pilote ta séance en direct." : "Installe-toi, ta professeure va te rejoindre.";
+      $("#panelTitle").textContent = role === "teacher" ? "Tableau de contrôle" : "Les personnes du cours";
+      $("#panelCaption").textContent = role === "teacher" ? "Surveille les présences et garde le contrôle de ta séance." : "Tu retrouveras ici ta professeure et les personnes présentes dans la salle.";
       if (params.get("preview") === "1") {
         endButton.hidden = true;
         loading?.remove();
