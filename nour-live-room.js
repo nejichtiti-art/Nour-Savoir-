@@ -105,6 +105,8 @@
       item.append(ico, label);
       people.appendChild(item);
     });
+    const count = document.querySelector("#participantCount");
+    if (count) count.textContent = participants.length ? participants.length + (participants.length > 1 ? " CONNECTÉS" : " CONNECTÉ") : "EN ATTENTE";
     if (!participants.length) {
       people.innerHTML = '<div class="person"><span class="person-ico">⌛</span><span><b>Connexion en cours</b><small>En attente des participants</small></span></div>';
     }
