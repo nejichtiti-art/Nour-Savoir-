@@ -120,6 +120,23 @@
     refreshPeople();
   }
 
+  const chatMessages = $("#chatMessages");
+  const chatInput = $("#chatInput");
+  const chatSend = $("#chatSend");
+  function addChatMessage(name, message, mine) {
+    if (!chatMessages) return;
+    chatMessages.querySelector(".chat-empty")?.remove();
+    const item = document.createElement("div");
+    item.className = "chat-message" + (mine ? " mine" : "");
+    const author = document.createElement("b");
+    author.textContent = name || "Participant";
+    const content = document.createElement("span");
+    content.textContent = message;
+    item.append(author, content);
+    chatMessages.appendChild(item);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
   function startTimer() {
     connectedAt = Date.now();
     timerHandle = setInterval(() => {
@@ -131,6 +148,8 @@
   function setButtonsEnabled(enabled) {
     [micButton, cameraButton, screenButton, leaveButton].forEach((button) => { button.disabled = !enabled; });
     if (role === "teacher") endButton.disabled = !enabled;
+    if (chatInput) chatInput.disabled = !enabled;
+    if (chatSend) chatSend.disabled = !enabled;
   }
 
   async function getAccess() {
@@ -198,6 +217,15 @@
       const { Room, RoomEvent } = sdk;
       room = new Room({ adaptiveStream: true, dynacast: true });
 
+      room.on(RoomEvent.DataReceived, (payload, participant) => {
+        try {
+          const packet = JSON.parse(new TextDecoder().decode(payload));
+          if (packet?.type === "chat" && typeof packet.text === "string") {
+            const message = packet.text.trim().slice(0, 500);
+            if (message) addChatMessage(participant?.name || "Participant", message, false);
+          }
+        } catch (_) {}
+      });
       room.on(RoomEvent.TrackSubscribed, (track, publication, participant) => attachTrack(track, participant));
       room.on(RoomEvent.TrackUnsubscribed, (track) => detachTrack(track));
       room.on(RoomEvent.ParticipantConnected, (participant) => { ensureTile(participant); refreshPeople(); });
@@ -305,6 +333,26 @@
     } catch (error) {
       screenOn = false;
       say("Le partage d’écran n’a pas pu démarrer : " + (error.message || "permission refusée"), true);
+    }
+  });
+
+  $("#chatForm")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!room || !chatInput) return;
+    const message = chatInput.value.trim().slice(0, 500);
+    if (!message) return;
+    chatSend.disabled = true;
+    try {
+      await room.localParticipant.publishData(
+        new TextEncoder().encode(JSON.stringify({ type: "chat", text: message })),
+        { reliable: true }
+      );
+      addChatMessage(role === "teacher" ? "Professeure · Vous" : "Vous", message, true);
+      chatInput.value = "";
+    } catch (error) {
+      say("Le message n’a pas pu être envoyé.", true);
+    } finally {
+      chatSend.disabled = !room;
     }
   });
 
