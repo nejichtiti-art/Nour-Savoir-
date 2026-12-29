@@ -213,7 +213,7 @@
       statusHandle = setInterval(async () => {
         if (role !== "student" || !room) return;
         try {
-          const { data } = await window.nsSupabase.rpc("ns_student_live_invitation", {
+          const { data } = await window.nsSupabase.rpc("ns_livekit_student_invitation", {
             p_student_id: studentSession.student_id,
             p_upload_token: studentSession.upload_token
           });
