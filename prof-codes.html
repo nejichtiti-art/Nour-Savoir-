@@ -156,10 +156,9 @@ async function loadLiveStudents(){
  }catch(e){box.innerHTML='<div class="locked">Erreur de chargement : '+(e.message||'connexion impossible')+'</div>';console.error(e)}
 }
 async function openTeacherLive(sessionId){
-  // La salle s'ouvre dans une page dédiée, jamais dans l'espace de gestion.
-  const {data,error}=await window.nsSupabase.functions.invoke('nour-livekit',{body:{action:'teacher',session_id:sessionId}});
-  if(error)throw error;
-  if(!data?.ok)throw new Error(data?.error||'Impossible de préparer la salle NOUR LIVE.');
+  // La page dédiée vérifie elle-même les droits et demande le jeton vidéo.
+  // Ne pas demander un jeton ici : cela évite un double appel et conserve
+  // la salle créée même si le moteur vidéo doit encore être configuré.
   location.href='nour-live.html?role=teacher&session_id='+encodeURIComponent(sessionId);
 }
 $('#liveStart').onclick=async()=>{
