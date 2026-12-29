@@ -35,7 +35,7 @@
 
   async function poll() {
     try {
-      const { data, error } = await window.nsSupabase.rpc("ns_student_live_invitation", {
+      const { data, error } = await window.nsSupabase.rpc("ns_livekit_student_invitation", {
         p_student_id: session.student_id,
         p_upload_token: session.upload_token,
       });
