@@ -1,0 +1,42 @@
+/* Identité visuelle commune NOUR & SAVOIR — pages publiques */
+:root{--ns-navy:#061b35;--ns-navy2:#0b2949;--ns-gold:#e5ad42;--ns-gold2:#f7ce75;--ns-cream:#fbf7f0;--ns-ink:#12253c;--ns-muted:#667386;--ns-line:#eadfce}
+html{scroll-behavior:smooth}
+body{background:var(--ns-cream)!important;color:var(--ns-ink)!important;font-family:"DM Sans","Nunito",Arial,sans-serif!important}
+a{color:inherit;text-decoration:none}
+header{background:var(--ns-navy)!important;color:#fff!important;border:0!important;box-shadow:0 5px 25px #061b3520!important}
+.nav{min-height:75px}
+.brand{color:var(--ns-gold2)!important;font:700 20px "Playfair Display",Georgia,serif!important;letter-spacing:.4px}
+.links{color:#f5f0e8!important}
+.links a{transition:color .2s,transform .2s}
+.links a:hover,.links a.active{color:var(--ns-gold2)!important}
+.btn,.go,.navcta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(110deg,var(--ns-gold2),var(--ns-gold))!important;color:#1b2430!important;border:0!important;border-radius:30px!important;padding:13px 21px!important;font-weight:800!important;box-shadow:0 4px 14px #dca64235!important;transition:transform .2s,box-shadow .2s!important;text-decoration:none}
+.btn:hover,.go:hover,.navcta:hover{transform:translateY(-2px);box-shadow:0 7px 18px #dca64255!important}
+.hero{background:var(--ns-navy)!important;color:#fff!important;border-radius:18px!important;padding:54px 28px 48px!important;margin:28px auto 34px!important;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:380px;height:380px;border:1px solid #d6a64d30;border-radius:50%;right:-150px;top:-210px;box-shadow:0 0 0 28px #d6a64d0b,0 0 0 60px #d6a64d08;pointer-events:none}
+.hero>*{position:relative}
+.hero h1{font:600 clamp(34px,4.8vw,54px)/1.08 "Playfair Display",Georgia,serif!important;color:var(--ns-gold2)!important;letter-spacing:-.7px}
+.hero p{color:#e1e6ed!important;line-height:1.8!important}
+.tag{background:#f4e8cf!important;color:#79551d!important;border:1px solid #ead6ad!important;border-radius:30px!important;padding:8px 14px!important}
+.panel,.card,.step,.tile,.generator-panel{background:#fff!important;border:1px solid var(--ns-line)!important;border-radius:16px!important;box-shadow:0 10px 28px #061b350c!important}
+.panel h2,.card h3,.step h3,.form h2,.art h1,.top h1{font-family:"Playfair Display",Georgia,serif!important;color:var(--ns-navy)!important}
+.panel p,.card p,.step p,.muted,.art p{color:var(--ns-muted)!important;line-height:1.75}
+.eyebrow,.step b{color:#9a6a20!important}
+.step{background:#f6efe3!important}
+footer{background:#04152a!important;color:#f5eee2!important}
+input,select,textarea{border:1px solid #d9cfbf!important;border-radius:12px!important;background:#fff!important;color:var(--ns-ink)!important;font-family:"DM Sans","Nunito",Arial,sans-serif!important}
+input:focus,select:focus,textarea:focus{outline:3px solid #e5ad4240!important;border-color:#c18a2d!important}
+label{color:#24364b}
+hr{border-color:var(--ns-line)!important}
+.slot{background:#f4ead7!important;color:#79551d!important;border:1px solid #ead6ad!important;border-radius:24px!important}
+.slot:focus,.slot:hover{background:var(--ns-navy)!important;color:var(--ns-gold2)!important}
+.wrap{max-width:1120px}
+.art{background:var(--ns-navy)!important;color:#fff!important}
+.art h1{color:var(--ns-gold2)!important}
+.art p{color:#e1e6ed!important}
+.art .big{filter:none}
+.form{background:#fff!important}
+.form .brand{color:#9a6a20!important}
+.choice button{border:1px solid var(--ns-line)!important;border-radius:13px!important;background:#fff!important;color:var(--ns-ink)!important}
+.choice button.active{border-color:var(--ns-gold)!important;background:#fbf3e4!important;color:var(--ns-navy)!important}
+.go{width:100%;cursor:pointer}
+@media(max-width:700px){.hero{padding:42px 20px 36px!important;margin-top:18px!important}.nav{height:auto;min-height:70px}.links{gap:12px}.wrap{width:calc(100% - 30px)}}
