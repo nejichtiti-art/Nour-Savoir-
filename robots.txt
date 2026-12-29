@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nour-savoir.vercel.app/sitemap.xml
