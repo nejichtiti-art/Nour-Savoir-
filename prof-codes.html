@@ -156,34 +156,27 @@ async function loadLiveStudents(){
  }catch(e){box.innerHTML='<div class="locked">Erreur de chargement : '+(e.message||'connexion impossible')+'</div>';console.error(e)}
 }
 async function openTeacherLive(sessionId){
- const {data,error}=await window.nsSupabase.functions.invoke('nour-livekit',{body:{action:'teacher',session_id:sessionId}});
- if(error)throw error;
- if(!data?.ok||!data?.token)throw new Error(data?.error||'Le moteur vidéo NOUR LIVE n’est pas encore prêt.');
- sessionStorage.setItem('ns_livekit_preissued',JSON.stringify({session_id:sessionId,role:'teacher',url:data.url,token:data.token,display_name:data.display_name,created_at:Date.now()}));
- window.location.href='nour-live.html?role=teacher&session_id='+encodeURIComponent(sessionId);
+  // La salle s'ouvre dans une page dédiée, jamais dans l'espace de gestion.
+  const {data,error}=await window.nsSupabase.functions.invoke('nour-livekit',{body:{action:'teacher',session_id:sessionId}});
+  if(error)throw error;
+  if(!data?.ok)throw new Error(data?.error||'Impossible de préparer la salle NOUR LIVE.');
+  location.href='nour-live.html?role=teacher&session_id='+encodeURIComponent(sessionId);
 }
 $('#liveStart').onclick=async()=>{
- if(!teacherReady||!liveSelected.size)return;
- const btn=$('#liveStart');btn.disabled=true;liveStatus('Création de la salle sécurisée…');
- try{
-  const {data,error}=await window.nsSupabase.rpc('ns_teacher_start_live_session',{p_student_ids:Array.from(liveSelected)});if(error)throw error;if(!data?.ok)throw new Error(data?.message||'Création de la séance impossible.');
-  liveSessionId=data.session_id;
-  await openTeacherLive(liveSessionId);
-  liveStatus('Salle ouverte. Les élèves invités peuvent rejoindre depuis leur espace.');
-  toast('Visioconférence lancée 🎥');
- }catch(e){if(liveSessionId){try{await window.nsSupabase.rpc('ns_teacher_end_live_session',{p_session_id:liveSessionId})}catch(_){}liveSessionId=null}liveStatus('Erreur : '+(e.message||'impossible de démarrer'));console.error(e);btn.disabled=false}
+  if(!teacherReady||!liveSelected.size)return;
+  const btn=$('#liveStart');btn.disabled=true;liveStatus('Création de la salle sécurisée…');
+  try{
+   const {data,error}=await window.nsSupabase.rpc('ns_teacher_start_live_session',{p_student_ids:Array.from(liveSelected)});
+   if(error)throw error;
+   if(!data?.ok)throw new Error(data?.message||'Création de la séance impossible.');
+   liveSessionId=data.session_id;
+   await openTeacherLive(liveSessionId);
+  }catch(e){
+   if(liveSessionId){try{await window.nsSupabase.rpc('ns_teacher_end_live_session',{p_session_id:liveSessionId})}catch(_){}liveSessionId=null}
+   liveStatus('Erreur : '+(e.message||'impossible de démarrer'));console.error(e);btn.disabled=false;
+  }
 };
-/* Les commandes de modération sont disponibles dans l’interface Digital Samba intégrée. */
-$('#liveEnd').onclick=async()=>{
- if(!liveSessionId)return;
- const btn=$('#liveEnd');btn.disabled=true;
- try{
-  const {data,error}=await window.nsSupabase.rpc('ns_teacher_end_live_session',{p_session_id:liveSessionId});if(error)throw error;if(!data?.ok)throw new Error(data?.message||'Fermeture impossible.');
-  if(liveApi){liveApi=null}
-  $('#liveVideo').innerHTML='';$('#liveRoomWrap').hidden=true;liveSessionId=null;$('#liveStart').disabled=liveSelected.size===0;
-  liveStatus('Cours terminé pour tous les participants.');toast('Séance terminée.');
- }catch(e){liveStatus('Erreur : '+e.message);console.error(e)}finally{btn.disabled=false}
-};
+/* La modération et la fermeture du cours sont gérées depuis la salle NOUR LIVE. */
 $('#saveFinancePin').onclick=async()=>{const pin=$('#financePin').value,confirm=$('#financePinConfirm').value,status=$('#financePinStatus'),btn=$('#saveFinancePin');if(!teacherReady){status.textContent='Connectez-vous avec le compte professeure.';return}if(pin.length<8){status.textContent='Le code doit contenir au moins 8 caractères.';return}if(pin!==confirm){status.textContent='Les deux codes ne correspondent pas.';return}btn.disabled=true;status.textContent='Enregistrement sécurisé…';try{const {data,error}=await window.nsSupabase.rpc('set_finance_access_pin',{p_pin:pin});if(error)throw error;if(!data||data.ok!==true)throw new Error('Supabase n’a pas confirmé la création.');$('#financePin').value='';$('#financePinConfirm').value='';status.textContent='Accès gestionnaire créé. Tu peux maintenant utiliser finances.html.';toast('Accès gestionnaire configuré !')}catch(e){status.textContent='Erreur : '+(e.message||'configuration impossible.');console.error(e)}finally{btn.disabled=false}};
 $('#logout').onclick=async()=>{try{await NSAccess.signOut()}catch(e){console.error(e)}teacherReady=false;$('#authScreen').style.display='grid';$('#password').value='';toast('Vous êtes déconnectée.')};
 document.querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>{selectedTrack=b.dataset.track;document.querySelectorAll('[data-track]').forEach(x=>x.classList.toggle('selected',x===b))});
