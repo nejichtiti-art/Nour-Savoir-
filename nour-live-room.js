@@ -166,6 +166,22 @@
       endButton.hidden = role !== "teacher";
       $("#backLink").href = role === "teacher" ? "prof-codes.html" : "eleve-visio.html";
       $("#roomSubtitle").textContent = role === "teacher" ? "Espace professeure · séance en direct" : "Espace élève · rejoins ta professeure dans la classe.";
+      if (params.get("preview") === "1") {
+        endButton.hidden = true;
+        loading?.remove();
+        const previewStudent = { identity: "student-preview", name: "Élève", isLocal: true };
+        const previewTeacher = { identity: "teacher-preview", name: "Professeure", isLocal: false };
+        room = {
+          localParticipant: previewStudent,
+          remoteParticipants: new Map([[previewTeacher.identity, previewTeacher]])
+        };
+        ensureTile(previewStudent);
+        ensureTile(previewTeacher);
+        refreshPeople();
+        setButtonsEnabled(false);
+        say("Aperçu de l’interface uniquement : aucune caméra ni connexion réelle n’est activée.");
+        return;
+      }
       const access = await getAccess();
       say("Connexion au serveur vidéo…");
       const sdk = await import("https://esm.sh/livekit-client@2.26.3");
