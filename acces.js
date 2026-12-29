@@ -4,7 +4,7 @@
   if(!client) throw new Error("Supabase n'est pas initialisé. Vérifie config.js et le script Supabase.");
 
   window.NSAccess={
-    async teacherSignIn(email,password){
+    async staffSignIn(email,password,expectedRole){
       const {data,error}=await client.auth.signInWithPassword({email,password});
       if(error) throw new Error("Connexion Supabase : "+error.message);
       if(!data.user) throw new Error("Aucun utilisateur retourné par Supabase.");
@@ -16,11 +16,15 @@
         .maybeSingle();
 
       if(profileError) throw new Error("Lecture du profil : "+profileError.message);
-      if(!profile || profile.role!=="teacher"){
+      if(!profile || profile.role!==expectedRole){
         await client.auth.signOut();
-        throw new Error("Le compte est connecté, mais son profil n'a pas le rôle teacher. Vérifie public.profiles.");
+        throw new Error("Ce compte ne possède pas le rôle demandé.");
       }
       return data.user;
+    },
+
+    async teacherSignIn(email,password){
+      return this.staffSignIn(email,password,"teacher");
     },
 
     async find(code){
