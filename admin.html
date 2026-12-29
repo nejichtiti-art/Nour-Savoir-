@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administration — NOUR & SAVOIR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071d36;--gold:#d8a64d;--ink:#172b43;--muted:#718096;--paper:#f8f6f1;--line:#e9e1d3;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+header{background:var(--navy);color:#fff;padding:18px clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font:700 22px "Playfair Display",serif;color:#f5ce83}.brand small{display:block;font:700 9px "DM Sans";letter-spacing:2px;color:#c5d0dc;margin-top:3px}
+.header-right{display:flex;align-items:center;gap:12px}.who{font-size:12px;color:#d9e0e8}.logout{border:1px solid #ffffff44;background:#ffffff12;color:white;border-radius:20px;padding:9px 14px;font-weight:800;cursor:pointer}
+main{width:min(1120px,calc(100% - 32px));margin:34px auto 70px}
+.hero{background:linear-gradient(115deg,#102b4b,#1d4167);border-radius:24px;padding:27px 30px;color:white;box-shadow:0 15px 35px #0a24401a}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:#f1ce8a}.hero h1{font:700 clamp(27px,4vw,38px) "Playfair Display";margin:9px 0}.hero p{margin:0;color:#d6e0e9;line-height:1.6;font-size:13px;max-width:680px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}
+.stat,.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 8px 25px #142b4408}
+.stat small{display:block;color:var(--muted);font-size:11px;font-weight:700}.stat strong{display:block;font:800 30px "Playfair Display";margin-top:7px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.panel h2{font:700 21px "Playfair Display";margin:0 0 5px}.sub{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 16px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px;min-width:480px}th{text-align:left;color:#7a8796;font-size:10px;letter-spacing:.5px;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:13px 9px;border-bottom:1px solid #f0ece5}tbody tr:last-child td{border-bottom:0}.empty{padding:24px;text-align:center;color:var(--muted);font-size:12px}
+.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:11px;font-weight:800;color:#526174}.field input,.field select{width:100%;border:1px solid #dcd5c9;border-radius:11px;background:white;padding:12px 13px;color:var(--ink);font:600 13px "DM Sans"}
+.primary{border:0;border-radius:12px;padding:12px 16px;background:var(--gold);color:#172b43;font-weight:900;cursor:pointer}.primary:disabled{opacity:.55;cursor:wait}.hint{background:#fbf5e9;border:1px solid #f0e2c6;border-radius:13px;padding:12px;color:#78623b;font-size:11px;line-height:1.6;margin-top:15px}.status{font-size:12px;min-height:18px;margin-top:12px;color:#526174}.footer-note{margin-top:18px;font-size:11px;color:#8993a0;text-align:center}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){header{align-items:flex-start}.who{display:none}.stats{gap:8px}.stat{padding:14px}.stat strong{font-size:25px}main{margin-top:20px}.hero{padding:23px}}
+</style>
+</head>
+<body>
+<header><div class="brand">NOUR & SAVOIR<small>ESPACE ADMINISTRATEUR</small></div><div class="header-right"><span class="who" id="adminEmail">Vérification du compte…</span><button class="logout" id="logout">Déconnexion</button></div></header>
+<main>
+<section class="hero"><div class="eyebrow">TABLEAU DE BORD CENTRAL</div><h1>Bienvenue dans ton espace administrateur 👑</h1><p>Vue globale de l'école : professeurs, élèves, cours et disponibilités. Chaque professeur conserve un espace séparé pour ses propres élèves et son planning.</p></section>
+<section class="stats" aria-label="Statistiques globales">
+<div class="stat"><small>Professeurs actifs</small><strong id="totalTeachers">—</strong></div>
+<div class="stat"><small>Élèves enregistrés</small><strong id="totalStudents">—</strong></div>
+<div class="stat"><small>Cours enregistrés</small><strong id="totalLessons">—</strong></div>
+<div class="stat"><small>Créneaux disponibles</small><strong id="totalSlots">—</strong></div>
+</section>
+<section class="grid">
+<div class="panel"><h2>Équipe pédagogique</h2><p class="sub">Comptes professeurs et charge actuelle. Les élèves sont rattachés au compte de leur professeur.</p><div class="table-wrap"><table><thead><tr><th>PROFESSEUR</th><th>ÉLÈVES</th><th>COURS</th><th>CRÉNEAUX À VENIR</th></tr></thead><tbody id="teachersBody"><tr><td colspan="4">Chargement…</td></tr></tbody></table></div></div>
+<div class="panel"><h2>Gérer les accès professeurs</h2><p class="sub">Attribue le rôle professeur à un compte déjà créé. Tu peux aussi retirer ce rôle.</p>
+<form id="roleForm"><div class="field"><label for="teacherEmail">Adresse e-mail du compte</label><input id="teacherEmail" type="email" required autocomplete="off" placeholder="professeur@exemple.fr"></div><div class="field"><label for="teacherRole">Rôle à attribuer</label><select id="teacherRole"><option value="teacher">Professeur</option><option value="parent">Parent / compte standard</option></select></div><button class="primary" id="saveRole" type="submit">Enregistrer le rôle</button><div class="status" id="roleStatus" aria-live="polite"></div></form>
+<div class="hint"><b>Pour ajouter un nouveau professeur :</b> un adulte responsable doit d'abord créer son compte dans Supabase Authentication. Ensuite, saisis ici l'adresse e-mail utilisée pour lui attribuer le rôle professeur. Ne partage jamais son mot de passe ici.</div>
+</div>
+</section>
+<p class="footer-note">Accès administrateur protégé par le rôle enregistré dans Supabase. Les données globales ne sont chargées qu'après vérification de ce rôle.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+<script>
+(async()=>{
+ const client=window.nsSupabase;
+ const emailEl=document.getElementById('adminEmail');
+ const status=document.getElementById('roleStatus');
+ if(!client){document.body.innerHTML='<main><h2>Connexion Supabase indisponible.</h2></main>';return}
+ const {data:{user},error}=await client.auth.getUser();
+ if(error||!user){location.href='connexion.html';return}
+ const {data:profile,error:profileError}=await client.from('profiles').select('role').eq('user_id',user.id).maybeSingle();
+ if(profileError||!profile||profile.role!=='admin'){await client.auth.signOut();location.href='connexion.html';return}
+ emailEl.textContent=user.email||'Administrateur';
+
+ async function load(){
+  const {data,error}=await client.rpc('ns_admin_overview');
+  if(error)throw error;
+  const totals=data.totals||{};
+  document.getElementById('totalTeachers').textContent=totals.teachers??0;
+  document.getElementById('totalStudents').textContent=totals.students??0;
+  document.getElementById('totalLessons').textContent=totals.lessons??0;
+  document.getElementById('totalSlots').textContent=totals.upcoming_slots??0;
+  const body=document.getElementById('teachersBody');body.replaceChildren();
+  const teachers=data.teachers||[];
+  if(!teachers.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.className='empty';td.textContent='Aucun professeur enregistré pour le moment.';tr.append(td);body.append(tr);return}
+  for(const t of teachers){
+   const tr=document.createElement('tr');
+   for(const value of [t.email||'Compte professeur',t.students_count??0,t.lessons_count??0,t.upcoming_slots_count??0]){
+    const td=document.createElement('td');td.textContent=String(value);tr.append(td);
+   }
+   body.append(tr);
+  }
+ }
+ try{await load()}catch(e){console.error(e);status.textContent='Impossible de charger le tableau de bord. Vérifie les migrations Supabase.'}
+ document.getElementById('roleForm').addEventListener('submit',async e=>{
+  e.preventDefault();const button=document.getElementById('saveRole');button.disabled=true;status.textContent='Enregistrement…';
+  try{
+   const {data,error}=await client.rpc('ns_admin_set_teacher_role_by_email',{p_email:document.getElementById('teacherEmail').value.trim(),p_role:document.getElementById('teacherRole').value});
+   if(error)throw error;if(!data||data.ok!==true)throw new Error('Modification non confirmée.');
+   status.textContent='Rôle mis à jour. Actualisation de la liste…';await load();document.getElementById('teacherEmail').value='';
+  }catch(err){status.textContent=err.message||'Erreur lors de la modification.'}
+  finally{button.disabled=false}
+ });
+ document.getElementById('logout').addEventListener('click',async()=>{await client.auth.signOut();location.href='connexion.html'});
+})();
+</script>
+</body></html>
