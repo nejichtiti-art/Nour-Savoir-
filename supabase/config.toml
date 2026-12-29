@@ -5,3 +5,6 @@ verify_jwt = false
 
 [functions.nour-live]
 verify_jwt = false
+
+[functions.nour-livekit]
+verify_jwt = false
