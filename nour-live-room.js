@@ -137,6 +137,18 @@
     if (role === "student" && (!studentSession || studentSession.role !== "student" || !studentSession.student_id || !studentSession.upload_token)) {
       throw new Error("Reconnecte-toi avec ton code élève pour accéder à la classe.");
     }
+    if (role === "teacher") {
+      try {
+        const pending = JSON.parse(sessionStorage.getItem("ns_livekit_preissued") || "null");
+        if (pending && pending.role === "teacher" && pending.session_id === sessionId &&
+            pending.token && pending.url && Date.now() - Number(pending.created_at || 0) < 5 * 60 * 1000) {
+          sessionStorage.removeItem("ns_livekit_preissued");
+          return pending;
+        }
+      } catch (_) {
+        sessionStorage.removeItem("ns_livekit_preissued");
+      }
+    }
     const body = role === "teacher"
       ? { action: "teacher", session_id: sessionId }
       : { action: "student", session_id: sessionId, student_id: studentSession.student_id, upload_token: studentSession.upload_token };
@@ -157,7 +169,7 @@
       const access = await getAccess();
       say("Connexion au serveur vidéo…");
       const sdk = await import("https://esm.sh/livekit-client@2.26.3");
-      const { Room, RoomEvent, Track } = sdk;
+      const { Room, RoomEvent } = sdk;
       room = new Room({ adaptiveStream: true, dynacast: true });
 
       room.on(RoomEvent.TrackSubscribed, (track, publication, participant) => attachTrack(track, participant));
@@ -179,8 +191,6 @@
       refreshPeople();
       await room.localParticipant.setCameraEnabled(true);
       await room.localParticipant.setMicrophoneEnabled(true);
-      const localCamera = room.localParticipant.getTrackPublication(Track.Source.Camera);
-      if (localCamera?.track) attachTrack(localCamera.track, room.localParticipant);
       say("Vous êtes connecté à NOUR LIVE.");
       setButtonsEnabled(true);
       startTimer();
