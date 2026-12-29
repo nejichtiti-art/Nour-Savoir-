@@ -111,6 +111,6 @@ end;
 $function$;
 
 revoke all on function public.ns_livekit_student_invitation(uuid, text) from public;
-revoke all on function public.ns_livekit_student_join(uuid, uuid, text) from public;
-grant execute on function public.ns_livekit_student_invitation(uuid, text) to anon, authenticated;
-grant execute on function public.ns_livekit_student_join(uuid, uuid, text) to anon, authenticated;
+revoke all on function public.ns_livekit_student_join(uuid, uuid, text) from public, authenticated;
+grant execute on function public.ns_livekit_student_invitation(uuid, text) to anon;
+grant execute on function public.ns_livekit_student_join(uuid, uuid, text) to anon;
