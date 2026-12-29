@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" role="img" aria-labelledby="title desc">
+<title id="title">NOUR &amp; SAVOIR</title><desc id="desc">Logo bleu nuit et or avec un livre ouvert, un chapeau de diplômé et une étoile.</desc>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b7"/><stop offset=".48" stop-color="#e5ad42"/><stop offset="1" stop-color="#b77b20"/></linearGradient></defs>
+<rect width="900" height="390" rx="26" fill="#061b35"/>
+<g fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M170 178 Q270 72 450 95 Q630 72 730 178"/><path d="M205 188 Q330 140 450 230 Q570 140 695 188"/>
+<path d="M205 188 Q330 150 450 240 Q570 150 695 188"/><path d="M220 210 Q340 175 450 260 Q560 175 680 210"/>
+<path d="M450 260 Q570 175 700 215"/>
+</g>
+<path d="M340 105 L450 62 L560 105 L450 145 Z" fill="url(#gold)" stroke="#fff0b7" stroke-width="3"/>
+<path d="M382 122 L382 154 Q450 185 518 154 L518 122 L450 150 Z" fill="#d99b32"/>
+<path d="M560 105 V160" stroke="#f7ce75" stroke-width="5"/><circle cx="560" cy="166" r="7" fill="#f7ce75"/>
+<path d="M680 85 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z" fill="url(#gold)"/>
+<text x="450" y="320" text-anchor="middle" fill="#fff7e9" font-family="Georgia,serif" font-size="66" letter-spacing="2">NOUR <tspan fill="#e5ad42">&amp;</tspan> SAVOIR</text>
+<text x="450" y="358" text-anchor="middle" fill="#f7ce75" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">APPRENDRE • RÉUSSIR • DÉPASSER</text>
+</svg>
