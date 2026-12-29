@@ -164,6 +164,7 @@
     try {
       say("Vérification de votre invitation…");
       endButton.hidden = role !== "teacher";
+      leaveButton.hidden = role === "teacher";
       $("#backLink").href = role === "teacher" ? "prof-codes.html" : "eleve-visio.html";
       $("#roomSubtitle").textContent = role === "teacher" ? "Espace professeure · séance en direct" : "Espace élève · rejoins ta professeure dans la classe.";
       if (params.get("preview") === "1") {
@@ -205,9 +206,28 @@
       ensureTile(room.localParticipant);
       for (const participant of room.remoteParticipants.values()) ensureTile(participant);
       refreshPeople();
-      await room.localParticipant.setCameraEnabled(true);
-      await room.localParticipant.setMicrophoneEnabled(true);
-      say("Vous êtes connecté à NOUR LIVE.");
+      const mediaWarnings = [];
+      try {
+        await room.localParticipant.setCameraEnabled(true);
+        cameraOn = true;
+      } catch (_) {
+        cameraOn = false;
+        mediaWarnings.push("caméra non autorisée");
+      }
+      try {
+        await room.localParticipant.setMicrophoneEnabled(true);
+        micOn = true;
+      } catch (_) {
+        micOn = false;
+        mediaWarnings.push("micro non autorisé");
+      }
+      cameraButton.textContent = cameraOn ? "📷 Caméra active" : "🚫 Caméra coupée";
+      cameraButton.classList.toggle("off", !cameraOn);
+      micButton.textContent = micOn ? "🎙️ Micro actif" : "🔇 Micro coupé";
+      micButton.classList.toggle("off", !micOn);
+      say(mediaWarnings.length
+        ? "Connecté à NOUR LIVE, mais " + mediaWarnings.join(" et ") + ". Vous pouvez autoriser les appareils dans le navigateur."
+        : "Vous êtes connecté à NOUR LIVE.");
       setButtonsEnabled(true);
       startTimer();
       statusHandle = setInterval(async () => {
