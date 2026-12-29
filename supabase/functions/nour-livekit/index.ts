@@ -110,7 +110,7 @@ Deno.serve(async (req: Request) => {
         return json(403, { error: joined?.message || "Invitation invalide ou délai d’accès dépassé." }, origin);
       }
 
-      const name = String(joined.student_name || "Élève").slice(0, 60);
+      const name = "Élève"; // Keep child names out of RTC tokens and provider logs.
       const identity = "student-" + studentId;
       const roomName = String(joined.room_name || "");
       if (!roomName) return json(500, { error: "Cette séance ne possède pas de salle vidéo valide." }, origin);
