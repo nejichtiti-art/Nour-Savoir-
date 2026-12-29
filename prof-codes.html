@@ -142,13 +142,24 @@ async function loadLiveStudents(){
    const b=document.createElement('button');b.type='button';b.textContent=s.child_name+' · '+(s.track==='coran'?'Coran':'Arabe');
    b.dataset.id=s.student_id;b.setAttribute('aria-pressed','false');
    b.style.cssText='border:1.5px solid #e8e1f4;background:#fff;color:#554b70;border-radius:999px;padding:11px 16px;font-weight:900;font-size:12px';
-   b.onclick=()=>{if(liveSelected.has(s.student_id)){liveSelected.delete(s.student_id);b.style.background='#fff';b.style.color='#554b70';b.style.borderColor='#e8e1f4';b.setAttribute('aria-pressed','false')}else{liveSelected.add(s.student_id);b.style.background='#eee8ff';b.style.color='#674bd0';b.style.borderColor='#9a82eb';b.setAttribute('aria-pressed','true')}$('#liveStart').disabled=liveSelected.size===0;liveStatus(liveSelected.size+' élève(s) sélectionné(s).')};
+   b.onclick=()=>{
+   const wasSelected=liveSelected.has(s.student_id);
+   liveSelected.clear();
+   box.querySelectorAll('button[data-id]').forEach(x=>{x.style.background='#fff';x.style.color='#554b70';x.style.borderColor='#e8e1f4';x.setAttribute('aria-pressed','false')});
+   if(!wasSelected){liveSelected.add(s.student_id);b.style.background='#eee8ff';b.style.color='#674bd0';b.style.borderColor='#9a82eb';b.setAttribute('aria-pressed','true')}
+   $('#liveStart').disabled=liveSelected.size===0;
+   liveStatus(liveSelected.size?'1 élève sélectionné.':'Aucun élève sélectionné.');
+  };
    box.appendChild(b);
   });
   liveStatus('Sélectionnez un ou plusieurs élèves.');
  }catch(e){box.innerHTML='<div class="locked">Erreur de chargement : '+(e.message||'connexion impossible')+'</div>';console.error(e)}
 }
 async function openTeacherLive(sessionId){
+ const {data,error}=await window.nsSupabase.functions.invoke('nour-livekit',{body:{action:'teacher',session_id:sessionId}});
+ if(error)throw error;
+ if(!data?.ok||!data?.token)throw new Error(data?.error||'Le moteur vidéo NOUR LIVE n’est pas encore prêt.');
+ sessionStorage.setItem('ns_livekit_preissued',JSON.stringify({session_id:sessionId,role:'teacher',url:data.url,token:data.token,display_name:data.display_name,created_at:Date.now()}));
  window.location.href='nour-live.html?role=teacher&session_id='+encodeURIComponent(sessionId);
 }
 $('#liveStart').onclick=async()=>{
