@@ -149,22 +149,7 @@ async function loadLiveStudents(){
  }catch(e){box.innerHTML='<div class="locked">Erreur de chargement : '+(e.message||'connexion impossible')+'</div>';console.error(e)}
 }
 async function openTeacherLive(sessionId){
- const {data,error}=await window.nsSupabase.functions.invoke('nour-live',{body:{action:'teacher',session_id:sessionId}});
- if(error)throw error;
- if(!data?.room_slug||!data?.token)throw new Error(data?.error||'Impossible de préparer la salle Digital Samba.');
- const sdk=await import('https://esm.sh/@digitalsamba/embedded-sdk');
- const DigitalSambaEmbedded=sdk.default||sdk.DigitalSambaEmbedded;
- if(!DigitalSambaEmbedded?.createControl)throw new Error('Le lecteur vidéo Digital Samba n’a pas pu être chargé.');
- $('#liveRoomWrap').hidden=false;
- const host=$('#liveVideo');host.innerHTML='';
- liveApi=DigitalSambaEmbedded.createControl({
-  team:data.team_name||'nour-savoir',
-  room:data.room_slug,
-  token:data.token,
-  root:host,
-  roomSettings:{username:data.display_name||'Professeure',appLanguage:'fr',videoEnabled:true,audioEnabled:true,showToolbar:true,showTopbar:true,joinScreenEnabled:true}
- });
- liveApi.load({reportErrors:true,frameAttributes:{title:'Classe virtuelle NOUR & SAVOIR',allow:'camera; microphone; display-capture; autoplay; fullscreen'}});
+ window.location.href='nour-live.html?role=teacher&session_id='+encodeURIComponent(sessionId);
 }
 $('#liveStart').onclick=async()=>{
  if(!teacherReady||!liveSelected.size)return;
