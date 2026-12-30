@@ -6,86 +6,205 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#071d36;--gold:#d8a64d;--ink:#172b43;--muted:#718096;--paper:#f8f6f1;--line:#e9e1d3;--white:#fff}
+:root{--navy:#071d36;--gold:#d8a64d;--ink:#172b43;--muted:#718096;--paper:#f8f6f1;--line:#e9e1d3;--white:#fff;--green:#267a56;--red:#b34646}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
-header{background:var(--navy);color:#fff;padding:18px clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{font:700 22px "Playfair Display",serif;color:#f5ce83}.brand small{display:block;font:700 9px "DM Sans";letter-spacing:2px;color:#c5d0dc;margin-top:3px}
+header{background:var(--navy);color:#fff;padding:17px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font:700 22px "Playfair Display",serif;color:#f5ce83}.brand small{display:block;font:800 9px "DM Sans";letter-spacing:2px;color:#c5d0dc;margin-top:3px}
 .header-right{display:flex;align-items:center;gap:12px}.who{font-size:12px;color:#d9e0e8}.logout{border:1px solid #ffffff44;background:#ffffff12;color:white;border-radius:20px;padding:9px 14px;font-weight:800;cursor:pointer}
-main{width:min(1120px,calc(100% - 32px));margin:34px auto 70px}
-.hero{background:linear-gradient(115deg,#102b4b,#1d4167);border-radius:24px;padding:27px 30px;color:white;box-shadow:0 15px 35px #0a24401a}
-.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:#f1ce8a}.hero h1{font:700 clamp(27px,4vw,38px) "Playfair Display";margin:9px 0}.hero p{margin:0;color:#d6e0e9;line-height:1.6;font-size:13px;max-width:680px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}
-.stat,.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 8px 25px #142b4408}
-.stat small{display:block;color:var(--muted);font-size:11px;font-weight:700}.stat strong{display:block;font:800 30px "Playfair Display";margin-top:7px;color:var(--navy)}
-.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.panel h2{font:700 21px "Playfair Display";margin:0 0 5px}.sub{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 16px}
-.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px;min-width:480px}th{text-align:left;color:#7a8796;font-size:10px;letter-spacing:.5px;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:13px 9px;border-bottom:1px solid #f0ece5}tbody tr:last-child td{border-bottom:0}.empty{padding:24px;text-align:center;color:var(--muted);font-size:12px}
-.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:11px;font-weight:800;color:#526174}.field input,.field select{width:100%;border:1px solid #dcd5c9;border-radius:11px;background:white;padding:12px 13px;color:var(--ink);font:600 13px "DM Sans"}
-.primary{border:0;border-radius:12px;padding:12px 16px;background:var(--gold);color:#172b43;font-weight:900;cursor:pointer}.primary:disabled{opacity:.55;cursor:wait}.hint{background:#fbf5e9;border:1px solid #f0e2c6;border-radius:13px;padding:12px;color:#78623b;font-size:11px;line-height:1.6;margin-top:15px}.status{font-size:12px;min-height:18px;margin-top:12px;color:#526174}.footer-note{margin-top:18px;font-size:11px;color:#8993a0;text-align:center}
-@media(max-width:850px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){header{align-items:flex-start}.who{display:none}.stats{gap:8px}.stat{padding:14px}.stat strong{font-size:25px}main{margin-top:20px}.hero{padding:23px}}
+main{width:min(1220px,calc(100% - 28px));margin:25px auto 65px}.hero{background:linear-gradient(115deg,#102b4b,#1d4167);border-radius:22px;padding:26px 28px;color:white;box-shadow:0 15px 35px #0a24401a}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:#f1ce8a}.hero h1{font:700 clamp(26px,4vw,36px) "Playfair Display";margin:8px 0}.hero p{margin:0;color:#d6e0e9;line-height:1.6;font-size:13px;max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:15px 0}.stat,.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 8px 25px #142b4408}
+.stat small{display:block;color:var(--muted);font-size:11px;font-weight:700}.stat strong{display:block;font:800 27px "Playfair Display";margin-top:5px;color:var(--navy)}
+.panel{margin:14px 0}.panel h2{font:700 21px "Playfair Display";margin:0 0 5px}.sub{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 15px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:6px;margin:9px 0}.field label{font-size:11px;font-weight:800;color:#526174}.field input,.field select,td input,td select{width:100%;min-width:110px;border:1px solid #dcd5c9;border-radius:9px;background:white;padding:9px 10px;color:var(--ink);font:600 12px "DM Sans"}
+.primary,.small{border:0;border-radius:10px;padding:10px 13px;background:var(--gold);color:#172b43;font-weight:900;cursor:pointer}.small{padding:8px 10px;font-size:11px}.danger{background:#f8e8e8;color:#963939}.ok{background:#e8f4ec;color:#246548}.primary:disabled,.small:disabled{opacity:.55;cursor:wait}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px;min-width:640px}th{text-align:left;color:#7a8796;font-size:10px;letter-spacing:.5px;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:10px 8px;border-bottom:1px solid #f0ece5;vertical-align:middle}tbody tr:last-child td{border-bottom:0}.empty{padding:22px;text-align:center;color:var(--muted);font-size:12px}
+.tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:900;background:#edf2f7;color:#526174}.tag.active{background:#e7f4ec;color:#267a56}.tag.suspended{background:#f8e8e8;color:#a33f3f}
+.hint{background:#fbf5e9;border:1px solid #f0e2c6;border-radius:12px;padding:11px;color:#78623b;font-size:11px;line-height:1.6;margin-top:12px}.status{font-size:12px;min-height:18px;margin-top:9px;color:#526174}.status.error{color:#aa3e3e}.status.good{color:#267a56}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.muted-cell{color:#788494}.finance-note{background:#f7f3eb;border-radius:12px;padding:12px;font-size:12px;color:#665a45;line-height:1.6;margin-top:10px}
+.footer-note{font-size:11px;color:#8993a0;text-align:center;margin:20px 0}
+@media(max-width:850px){.stats{grid-template-columns:repeat(3,1fr)}.row{grid-template-columns:1fr}}@media(max-width:520px){header{align-items:flex-start}.who{display:none}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.hero{padding:22px}.panel{padding:14px}main{margin-top:18px}}
 </style>
 </head>
 <body>
 <header><div class="brand">NOUR & SAVOIR<small>ESPACE ADMINISTRATEUR</small></div><div class="header-right"><span class="who" id="adminEmail">Vérification du compte…</span><button class="logout" id="logout">Déconnexion</button></div></header>
 <main>
-<section class="hero"><div class="eyebrow">TABLEAU DE BORD CENTRAL</div><h1>Bienvenue dans ton espace administrateur 👑</h1><p>Vue globale de l'école : professeurs, élèves, cours et disponibilités. Chaque professeur conserve un espace séparé pour ses propres élèves et son planning.</p></section>
-<section class="stats" aria-label="Statistiques globales">
-<div class="stat"><small>Professeurs actifs</small><strong id="totalTeachers">—</strong></div>
-<div class="stat"><small>Élèves enregistrés</small><strong id="totalStudents">—</strong></div>
-<div class="stat"><small>Cours enregistrés</small><strong id="totalLessons">—</strong></div>
-<div class="stat"><small>Créneaux disponibles</small><strong id="totalSlots">—</strong></div>
+<section class="hero"><div class="eyebrow">TABLEAU DE BORD CENTRAL</div><h1>Bienvenue dans ton espace administrateur 👑</h1><p>Tu pilotes l’équipe, les élèves, les cours, les réservations et le suivi des abonnements. Chaque professeur conserve un accès limité à ses propres élèves et à ses cours.</p></section>
+<section class="stats">
+<div class="stat"><small>Professeurs actifs</small><strong id="activeTeachers">—</strong></div>
+<div class="stat"><small>Professeurs suspendus</small><strong id="suspendedTeachers">—</strong></div>
+<div class="stat"><small>Élèves</small><strong id="totalStudents">—</strong></div>
+<div class="stat"><small>Cours / réservations</small><strong id="totalLessons">—</strong></div>
+<div class="stat"><small>Abonnements actifs</small><strong id="activeSubs">—</strong></div>
 </section>
-<section class="grid">
-<div class="panel"><h2>Équipe pédagogique</h2><p class="sub">Comptes professeurs et charge actuelle. Les élèves sont rattachés au compte de leur professeur.</p><div class="table-wrap"><table><thead><tr><th>PROFESSEUR</th><th>ÉLÈVES</th><th>COURS</th><th>CRÉNEAUX À VENIR</th></tr></thead><tbody id="teachersBody"><tr><td colspan="4">Chargement…</td></tr></tbody></table></div></div>
-<div class="panel"><h2>Gérer les accès professeurs</h2><p class="sub">Attribue le rôle professeur à un compte déjà créé. Tu peux aussi retirer ce rôle.</p>
-<form id="roleForm"><div class="field"><label for="teacherEmail">Adresse e-mail du compte</label><input id="teacherEmail" type="email" required autocomplete="off" placeholder="professeur@exemple.fr"></div><div class="field"><label for="teacherRole">Rôle à attribuer</label><select id="teacherRole"><option value="teacher">Professeur</option><option value="parent">Parent / compte standard</option></select></div><button class="primary" id="saveRole" type="submit">Enregistrer le rôle</button><div class="status" id="roleStatus" aria-live="polite"></div></form>
-<div class="hint"><b>Pour ajouter un nouveau professeur :</b> un adulte responsable doit d'abord créer son compte dans Supabase Authentication. Ensuite, saisis ici l'adresse e-mail utilisée pour lui attribuer le rôle professeur. Ne partage jamais son mot de passe ici.</div>
-</div>
+
+<section class="panel">
+<h2>Ajouter un professeur</h2><p class="sub">Envoie une invitation sécurisée à son adresse e-mail. Le professeur choisira lui-même son mot de passe depuis le message reçu.</p>
+<form id="inviteForm" class="row">
+<div class="field"><label for="inviteName">Nom affiché</label><input id="inviteName" required minlength="2" maxlength="100" placeholder="Nom du professeur"></div>
+<div class="field"><label for="inviteEmail">Adresse e-mail</label><input id="inviteEmail" required type="email" placeholder="professeur@exemple.fr"></div>
+<div><button class="primary" id="inviteBtn" type="submit">Envoyer l’invitation</button><div class="status" id="inviteStatus" aria-live="polite"></div></div>
+</form>
+<div class="hint">L’invitation est envoyée par Supabase Auth. N’envoie jamais de mot de passe dans le tableau de bord ni dans une conversation.</div>
 </section>
-<p class="footer-note">Accès administrateur protégé par le rôle enregistré dans Supabase. Les données globales ne sont chargées qu'après vérification de ce rôle.</p>
+
+<section class="panel">
+<h2>Équipe pédagogique</h2><p class="sub">Modifie le nom, consulte la charge de chaque professeur et suspends ou réactives un compte.</p>
+<div class="table-wrap"><table><thead><tr><th>PROFESSEUR</th><th>ÉLÈVES</th><th>COURS</th><th>CRÉNEAUX FUTURS</th><th>STATUT</th><th>ACTIONS</th></tr></thead><tbody id="teachersBody"><tr><td class="empty" colspan="6">Chargement…</td></tr></tbody></table></div>
+</section>
+
+<section class="panel">
+<h2>Affectation des élèves</h2><p class="sub">Chaque élève doit être rattaché à un seul professeur. Le transfert met également à jour ses devoirs et ses cours futurs/historiques associés.</p>
+<div class="table-wrap"><table><thead><tr><th>ÉLÈVE</th><th>PARENT</th><th>PARCOURS</th><th>PROFESSEUR ACTUEL</th><th>NOUVEAU PROFESSEUR</th><th>ACTION</th></tr></thead><tbody id="studentsBody"><tr><td class="empty" colspan="6">Chargement…</td></tr></tbody></table></div>
+</section>
+
+<section class="panel">
+<h2>Gestion des cours et réservations</h2><p class="sub">Vue globale de tous les cours réservés. Tu peux modifier le professeur, l’intitulé, les horaires et le statut. Les conflits horaires sont bloqués.</p>
+<div class="table-wrap"><table><thead><tr><th>ÉLÈVE</th><th>INTITULÉ</th><th>PROFESSEUR</th><th>DÉBUT</th><th>FIN</th><th>STATUT</th><th>ACTION</th></tr></thead><tbody id="lessonsBody"><tr><td class="empty" colspan="7">Chargement…</td></tr></tbody></table></div>
+</section>
+
+<section class="panel">
+<h2>Créneaux et disponibilités</h2><p class="sub">Tous les créneaux publiés par les professeurs, y compris ceux qui sont déjà réservés.</p>
+<div class="table-wrap"><table><thead><tr><th>PROFESSEUR</th><th>DÉBUT</th><th>FIN</th><th>PARCOURS</th><th>ÉTAT</th></tr></thead><tbody id="slotsBody"><tr><td class="empty" colspan="5">Chargement…</td></tr></tbody></table></div>
+</section>
+
+<section class="panel">
+<h2>Suivi des abonnements et revenus</h2><p class="sub">Suivi préparatoire des abonnements, sans encaissement ni activation des paiements.</p>
+<div class="table-wrap"><table><thead><tr><th>ÉLÈVE</th><th>FORMULE</th><th>FRÉQUENCE</th><th>STATUT</th><th>CRÉDITS</th><th>RENOUVELLEMENT</th></tr></thead><tbody id="subsBody"><tr><td class="empty" colspan="6">Chargement…</td></tr></tbody></table></div>
+<div class="finance-note" id="financeNote">Aucun paiement n’est activé. Les montants ne sont pas calculés tant que les tarifs définitifs et le système de paiement ne sont pas validés par le responsable adulte.</div>
+</section>
+<div class="status" id="globalStatus" aria-live="polite"></div>
+<p class="footer-note">Administration protégée par le rôle enregistré dans Supabase. Les tableaux globaux sont fournis uniquement par des fonctions SQL vérifiant le rôle administrateur.</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
 <script>
 (async()=>{
  const client=window.nsSupabase;
- const emailEl=document.getElementById('adminEmail');
- const status=document.getElementById('roleStatus');
+ const $=id=>document.getElementById(id);
  if(!client){document.body.innerHTML='<main><h2>Connexion Supabase indisponible.</h2></main>';return}
- const {data:{user},error}=await client.auth.getUser();
- if(error||!user){location.href='connexion.html';return}
- const {data:profile,error:profileError}=await client.from('profiles').select('role').eq('user_id',user.id).maybeSingle();
- if(profileError||!profile||profile.role!=='admin'){await client.auth.signOut();location.href='connexion.html';return}
- emailEl.textContent=user.email||'Administrateur';
-
- async function load(){
-  const {data,error}=await client.rpc('ns_admin_overview');
-  if(error)throw error;
-  const totals=data.totals||{};
-  document.getElementById('totalTeachers').textContent=totals.teachers??0;
-  document.getElementById('totalStudents').textContent=totals.students??0;
-  document.getElementById('totalLessons').textContent=totals.lessons??0;
-  document.getElementById('totalSlots').textContent=totals.upcoming_slots??0;
-  const body=document.getElementById('teachersBody');body.replaceChildren();
-  const teachers=data.teachers||[];
-  if(!teachers.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.className='empty';td.textContent='Aucun professeur enregistré pour le moment.';tr.append(td);body.append(tr);return}
-  for(const t of teachers){
-   const tr=document.createElement('tr');
-   for(const value of [t.email||'Compte professeur',t.students_count??0,t.lessons_count??0,t.upcoming_slots_count??0]){
-    const td=document.createElement('td');td.textContent=String(value);tr.append(td);
-   }
-   body.append(tr);
-  }
+ const {data:{user},error:userError}=await client.auth.getUser();
+ if(userError||!user){location.href='connexion.html';return}
+ const {data:profile,error:profileError}=await client.from('profiles').select('role,is_admin,status').eq('user_id',user.id).maybeSingle();
+ if(profileError||!profile||(!(profile.is_admin===true||profile.role==='admin'))||profile.status!=='active'){
+   await client.auth.signOut();location.href='connexion.html';return;
  }
- try{await load()}catch(e){console.error(e);status.textContent='Impossible de charger le tableau de bord. Vérifie les migrations Supabase.'}
- document.getElementById('roleForm').addEventListener('submit',async e=>{
-  e.preventDefault();const button=document.getElementById('saveRole');button.disabled=true;status.textContent='Enregistrement…';
-  try{
-   const {data,error}=await client.rpc('ns_admin_set_teacher_role_by_email',{p_email:document.getElementById('teacherEmail').value.trim(),p_role:document.getElementById('teacherRole').value});
-   if(error)throw error;if(!data||data.ok!==true)throw new Error('Modification non confirmée.');
-   status.textContent='Rôle mis à jour. Actualisation de la liste…';await load();document.getElementById('teacherEmail').value='';
-  }catch(err){status.textContent=err.message||'Erreur lors de la modification.'}
-  finally{button.disabled=false}
+ $('adminEmail').textContent=user.email||'Administrateur';
+ let snapshot={teachers:[],students:[],lessons:[],slots:[],subscriptions:[],totals:{}};
+
+ function setStatus(id,msg,type=''){
+   const el=$(id);el.textContent=msg;el.className='status'+(type?' '+type:'');
+ }
+ function el(tag,txt,cls){
+   const node=document.createElement(tag);if(txt!==undefined&&txt!==null)node.textContent=String(txt);if(cls)node.className=cls;return node;
+ }
+ function cell(row,node){const td=document.createElement('td');if(node instanceof Node)td.append(node);else td.textContent=node===undefined||node===null?'—':String(node);row.append(td);return td;}
+ function makeSelect(options,value){
+   const s=document.createElement('select');
+   for(const o of options){const opt=document.createElement('option');opt.value=o.value;opt.textContent=o.label;s.append(opt)}
+   s.value=value??'';return s;
+ }
+ function localInput(iso){
+   if(!iso)return '';const d=new Date(iso);if(Number.isNaN(d.getTime()))return '';
+   return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+ }
+ function iso(value){const d=new Date(value);if(!value||Number.isNaN(d.getTime()))throw new Error('Date invalide.');return d.toISOString()}
+ function dateLabel(value){if(!value)return '—';const d=new Date(value);return Number.isNaN(d.getTime())?'—':d.toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}
+ function teacherChoices(){return snapshot.teachers.filter(t=>t.status==='active').map(t=>({value:t.user_id,label:t.display_name||t.email||'Professeur'}))}
+ async function rpc(name,args={}){
+   const {data,error}=await client.rpc(name,args);if(error)throw error;
+   if(data&&data.ok===false)throw new Error(data.message||'Action non effectuée.');return data;
+ }
+ async function adminAction(action,payload={}){
+   const {data,error}=await client.functions.invoke('ns-admin-users',{body:{action,...payload}});
+   if(error)throw error;if(!data||data.ok!==true)throw new Error(data?.error||'Action administrateur refusée.');return data;
+ }
+ async function load(){
+   const data=await rpc('ns_admin_overview');snapshot={...snapshot,...(data||{})};
+   const t=snapshot.totals||{};
+   $('activeTeachers').textContent=t.active_teachers??0;
+   $('suspendedTeachers').textContent=t.suspended_teachers??0;
+   $('totalStudents').textContent=t.students??0;
+   $('totalLessons').textContent=t.lessons??0;
+   $('activeSubs').textContent=t.active_subscriptions??0;
+   renderTeachers();renderStudents();renderLessons();renderSlots();renderSubs();
+   $('financeNote').textContent='Abonnements actifs : '+(t.active_subscriptions??0)+' / '+(t.subscriptions??0)+'. Aucun paiement n’est activé ; aucun chiffre d’affaires encaissé ou prévisionnel n’est inventé.';
+ }
+ function renderTeachers(){
+   const body=$('teachersBody');body.replaceChildren();
+   for(const t of snapshot.teachers||[]){
+     const tr=document.createElement('tr');
+     const name=document.createElement('input');name.value=t.display_name||'';name.placeholder=t.email||'Nom affiché';name.maxLength=100;
+     cell(tr,name);
+     cell(tr,t.students_count??0);cell(tr,t.lessons_count??0);cell(tr,t.upcoming_slots_count??0);
+     const badge=el('span',t.status==='suspended'?'Suspendu':'Actif','tag '+(t.status==='suspended'?'suspended':'active'));cell(tr,badge);
+     const actions=el('div',null,'actions');
+     const save=el('button','Enregistrer','small');save.type='button';
+     save.onclick=async()=>{save.disabled=true;try{await rpc('ns_admin_update_teacher',{p_user_id:t.user_id,p_display_name:name.value.trim()});setStatus('globalStatus','Nom du professeur mis à jour.','good');await load()}catch(e){setStatus('globalStatus',e.message||'Erreur de modification.','error')}finally{save.disabled=false}};
+     actions.append(save);
+     const toggle=el('button',t.status==='suspended'?'Réactiver':'Suspendre','small '+(t.status==='suspended'?'ok':'danger'));toggle.type='button';
+     toggle.disabled=t.is_admin===true||t.user_id===user.id;
+     toggle.title=toggle.disabled?'Le compte administrateur principal est protégé.':'';
+     toggle.onclick=async()=>{toggle.disabled=true;try{await adminAction(t.status==='suspended'?'reactivate_teacher':'suspend_teacher',{user_id:t.user_id});setStatus('globalStatus',t.status==='suspended'?'Compte réactivé.':'Compte suspendu.','good');await load()}catch(e){setStatus('globalStatus',e.message||'Erreur de changement de statut.','error')}finally{toggle.disabled=false}};
+     actions.append(toggle);cell(tr,actions);body.append(tr);
+   }
+   if(!snapshot.teachers?.length){const tr=document.createElement('tr');const td=cell(tr,'Aucun professeur.');td.colSpan=6;td.className='empty';body.append(tr)}
+ }
+ function renderStudents(){
+   const body=$('studentsBody');body.replaceChildren();const options=teacherChoices();
+   for(const s of snapshot.students||[]){
+     const tr=document.createElement('tr');
+     cell(tr,s.child_name);cell(tr,s.parent_name);cell(tr,s.track==='coran'?'Coran':'Arabe');
+     cell(tr,s.teacher_name||s.teacher_email||'—');
+     const choose=makeSelect(options,s.teacher_id);if(!options.length)choose.disabled=true;cell(tr,choose);
+     const move=el('button','Transférer','small');move.type='button';move.disabled=!options.length||choose.value===s.teacher_id;
+     choose.addEventListener('change',()=>move.disabled=!choose.value||choose.value===s.teacher_id);
+     move.onclick=async()=>{move.disabled=true;try{await rpc('ns_admin_reassign_student',{p_student_id:s.id,p_teacher_id:choose.value});setStatus('globalStatus','Élève transféré.','good');await load()}catch(e){setStatus('globalStatus',e.message||'Transfert impossible.','error');move.disabled=false}};
+     cell(tr,move);body.append(tr);
+   }
+   if(!snapshot.students?.length){const tr=document.createElement('tr');const td=cell(tr,'Aucun élève enregistré.');td.colSpan=6;td.className='empty';body.append(tr)}
+ }
+ function renderLessons(){
+   const body=$('lessonsBody');body.replaceChildren();const teachers=teacherChoices();
+   const statuses=[{value:'confirmed',label:'Confirmé'},{value:'pending',label:'En attente'},{value:'completed',label:'Terminé'},{value:'cancelled',label:'Annulé'}];
+   for(const l of snapshot.lessons||[]){
+     const tr=document.createElement('tr');cell(tr,l.child_name||'—');
+     const title=document.createElement('input');title.value=l.title||'Cours';title.maxLength=120;cell(tr,title);
+     const teacher=makeSelect(teachers,l.teacher_id);cell(tr,teacher);
+     const start=document.createElement('input');start.type='datetime-local';start.value=localInput(l.starts_at);cell(tr,start);
+     const end=document.createElement('input');end.type='datetime-local';end.value=localInput(l.ends_at);cell(tr,end);
+     const status=makeSelect(statuses,l.status);cell(tr,status);
+     const save=el('button','Enregistrer','small');save.type='button';save.disabled=!teachers.length;
+     save.onclick=async()=>{save.disabled=true;try{await rpc('ns_admin_update_lesson',{p_lesson_id:l.id,p_teacher_id:teacher.value,p_title:title.value.trim(),p_starts_at:iso(start.value),p_ends_at:iso(end.value),p_status:status.value});setStatus('globalStatus','Cours mis à jour.','good');await load()}catch(e){setStatus('globalStatus',e.message||'Modification impossible.','error')}finally{save.disabled=false}};
+     cell(tr,save);body.append(tr);
+   }
+   if(!snapshot.lessons?.length){const tr=document.createElement('tr');const td=cell(tr,'Aucun cours ou réservation pour le moment.');td.colSpan=7;td.className='empty';body.append(tr)}
+ }
+ function renderSlots(){
+   const body=$('slotsBody');body.replaceChildren();
+   for(const a of snapshot.slots||[]){
+     const tr=document.createElement('tr');cell(tr,a.teacher_name||a.teacher_email);cell(tr,dateLabel(a.starts_at));cell(tr,dateLabel(a.ends_at));cell(tr,a.track==='both'?'Coran + Arabe':a.track==='coran'?'Coran':'Arabe');
+     const status=el('span',a.status==='available'?'Disponible':a.status==='booked'?'Réservé':'Bloqué','tag '+(a.status==='available'?'active':''));cell(tr,status);body.append(tr);
+   }
+   if(!snapshot.slots?.length){const tr=document.createElement('tr');const td=cell(tr,'Aucun créneau enregistré.');td.colSpan=5;td.className='empty';body.append(tr)}
+ }
+ function renderSubs(){
+   const body=$('subsBody');body.replaceChildren();
+   for(const s of snapshot.subscriptions||[]){
+     const tr=document.createElement('tr');cell(tr,s.student_name);cell(tr,s.plan_name);cell(tr,s.frequency||'—');cell(tr,s.status);cell(tr,s.credits_remaining??'—');cell(tr,dateLabel(s.renews_at));body.append(tr);
+   }
+   if(!snapshot.subscriptions?.length){const tr=document.createElement('tr');const td=cell(tr,'Aucun abonnement enregistré.');td.colSpan=6;td.className='empty';body.append(tr)}
+ }
+ $('inviteForm').addEventListener('submit',async e=>{
+   e.preventDefault();const btn=$('inviteBtn');btn.disabled=true;setStatus('inviteStatus','Envoi de l’invitation…');
+   try{
+     const result=await adminAction('invite_teacher',{email:$('inviteEmail').value.trim(),display_name:$('inviteName').value.trim()});
+     setStatus('inviteStatus','Invitation envoyée à '+result.email+'. Le professeur doit ouvrir le message reçu pour créer son mot de passe.','good');
+     $('inviteForm').reset();await load();
+   }catch(err){setStatus('inviteStatus',err.message||'Invitation impossible.','error')}
+   finally{btn.disabled=false}
  });
- document.getElementById('logout').addEventListener('click',async()=>{await client.auth.signOut();location.href='connexion.html'});
+ $('logout').addEventListener('click',async()=>{await client.auth.signOut();location.href='connexion.html'});
+ try{await load()}catch(e){console.error(e);setStatus('globalStatus',e.message||'Impossible de charger le tableau de bord.','error')}
 })();
 </script>
 </body></html>
