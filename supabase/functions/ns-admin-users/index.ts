@@ -7,7 +7,7 @@ Deno.serve(async(req:Request)=>{
  if(req.method!=="POST")return json({ok:false,error:"Méthode non autorisée."},405);
  const url=Deno.env.get("SUPABASE_URL"),serviceKey=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
  if(!url||!serviceKey)return json({ok:false,error:"Configuration serveur indisponible."},500);
- const token=(req.headers.get("Authorization")||"").replace(/^Bearer\\s+/i,"").trim();
+ const token=(req.headers.get("Authorization")||"").replace(/^Bearer\s+/i,"").trim();
  if(!token)return json({ok:false,error:"Connexion administrateur requise."},401);
  const admin=createClient(url,serviceKey,{auth:{autoRefreshToken:false,persistSession:false,detectSessionInUrl:false}});
  const {data:authData,error:authError}=await admin.auth.getUser(token),caller=authData?.user;
@@ -18,7 +18,7 @@ Deno.serve(async(req:Request)=>{
  const action=String(body.action||"");
  if(action==="invite_teacher"){
   const email=String(body.email||"").trim().toLowerCase(),displayName=String(body.display_name||"").trim();
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||displayName.length<2||displayName.length>100)return json({ok:false,error:"Nom ou adresse e-mail invalide."},400);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||displayName.length<2||displayName.length>100)return json({ok:false,error:"Nom ou adresse e-mail invalide."},400);
   const {data,error}=await admin.auth.admin.inviteUserByEmail(email,{data:{display_name:displayName}});
   if(error||!data?.user?.id)return json({ok:false,error:error?.message||"Invitation impossible."},400);
   const {error:saveError}=await admin.from("profiles").upsert({user_id:data.user.id,role:"teacher",is_admin:false,display_name:displayName,status:"active",updated_at:new Date().toISOString()},{onConflict:"user_id"});
