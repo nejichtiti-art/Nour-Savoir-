@@ -11,14 +11,18 @@
 
       const {data:profile,error:profileError}=await client
         .from("profiles")
-        .select("role")
+        .select("role,is_admin,status")
         .eq("user_id",data.user.id)
         .maybeSingle();
 
       if(profileError) throw new Error("Lecture du profil : "+profileError.message);
-      if(!profile || profile.role!==expectedRole){
+      const active=profile?.status==="active";
+      const allowed=expectedRole==="admin"
+        ? (profile?.is_admin===true || profile?.role==="admin")
+        : profile?.role===expectedRole;
+      if(!profile || !active || !allowed){
         await client.auth.signOut();
-        throw new Error("Ce compte ne possède pas le rôle demandé.");
+        throw new Error(!active ? "Ce compte est suspendu ou inactif." : "Ce compte ne possède pas le rôle demandé.");
       }
       return data.user;
     },
